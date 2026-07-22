@@ -1,7 +1,7 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
+use Illuminate\Support\Facades\Route;
 
 // cuando esten en la raiz de la web, se va ejecutar la funcioin index del controlador ProductController
 
