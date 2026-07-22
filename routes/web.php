@@ -1,11 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProductController;
 
-Route::view('/', 'welcome')->name('home');
+// cuando esten en la raiz de la web, se va ejecutar la funcioin index del controlador ProductController
 
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::view('dashboard', 'dashboard')->name('dashboard');
-});
-
-require __DIR__.'/settings.php';
+Route::get('/', [ProductController::class, 'index']);
+Route::get('/catalogo', [ProductController::class, 'index'])->name('catalogo');
