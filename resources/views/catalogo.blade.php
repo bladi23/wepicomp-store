@@ -6,9 +6,9 @@
 </head>
 <body class="min-h-screen bg-zinc-50 text-zinc-950 dark:bg-zinc-950 dark:text-white">
     <header class="border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
-        <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
-            <a href="{{ route('home') }}" class="text-lg font-bold text-blue-600">WepiComp Store</a>
-            <nav class="flex items-center gap-3 text-sm">
+        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-4 sm:flex-row">
+            <a href="{{ route('home') }}" aria-label="Inicio de WEPI COMP"><x-brand-logo class="h-10 w-40" /></a>
+            <nav class="flex flex-wrap items-center justify-center gap-3 text-sm sm:justify-end">
                 <a href="{{ route('pc-builder.index') }}" class="font-semibold text-blue-600">Arma tu PC</a>
                 <a href="{{ route('cart.index') }}" class="rounded-lg border border-zinc-200 px-4 py-2 font-medium text-zinc-700 dark:border-zinc-700 dark:text-zinc-200">Carrito ({{ array_sum(session('cart', [])) }})</a>
                 @auth
@@ -24,11 +24,10 @@
     <main class="mx-auto max-w-7xl px-5 py-10">
         @if (session('status'))<div class="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-200">{{ session('status') }}</div>@endif
         @if ($errors->any())<div class="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200">{{ $errors->first() }}</div>@endif
-        <div class="max-w-2xl">
-            <p class="text-sm font-semibold uppercase tracking-widest text-blue-600">Catálogo tecnológico</p>
-            <h1 class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">Componentes para tu próxima PC</h1>
-            <p class="mt-4 text-zinc-600 dark:text-zinc-400">Consulta precios, características y disponibilidad actual del inventario de WepiComp.</p>
-        </div>
+        <section class="grid items-center gap-6 overflow-hidden rounded-3xl bg-gradient-to-br from-brand-900 via-brand-700 to-blue-600 px-6 py-8 text-white shadow-lg sm:px-10 lg:grid-cols-[1fr_320px] lg:py-4">
+            <div class="max-w-2xl py-4"><p class="text-sm font-semibold uppercase tracking-widest text-blue-200">Catálogo tecnológico</p><h1 class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">Componentes para tu próxima PC</h1><p class="mt-4 text-blue-100">Consulta precios, características y disponibilidad actual del inventario de WEPI COMP.</p><a href="{{ route('pc-builder.index') }}" class="mt-6 inline-flex rounded-xl bg-white px-5 py-3 text-sm font-bold text-brand-700 shadow-sm transition hover:bg-blue-50">Arma tu PC</a></div>
+            <img src="{{ asset('images/brand/wepi-mascot.png') }}" alt="Mascota tecnológica de WEPI COMP" class="mx-auto hidden max-h-64 w-full object-contain drop-shadow-2xl sm:block" fetchpriority="high">
+        </section>
 
         <form method="GET" action="{{ route('catalogo') }}" class="mt-8 grid gap-3 rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 md:grid-cols-[minmax(0,1fr)_220px_220px_auto]">
             <div>

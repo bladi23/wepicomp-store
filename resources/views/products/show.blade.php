@@ -6,9 +6,9 @@
 </head>
 <body class="min-h-screen bg-zinc-50 text-zinc-950 dark:bg-zinc-950 dark:text-white">
     <header class="border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
-        <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
-            <a href="{{ route('home') }}" class="text-lg font-bold text-blue-600">WepiComp Store</a>
-            <nav class="flex items-center gap-3 text-sm"><a href="{{ route('pc-builder.index') }}" class="font-semibold text-blue-600">Arma tu PC</a><a href="{{ route('catalogo') }}" class="font-medium text-zinc-600 dark:text-zinc-300">Catálogo</a><a href="{{ route('cart.index') }}" class="rounded-lg border border-zinc-200 px-4 py-2 font-medium dark:border-zinc-700">Carrito ({{ array_sum(session('cart', [])) }})</a></nav>
+        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-4 sm:flex-row">
+            <a href="{{ route('home') }}" aria-label="Inicio de WEPI COMP"><x-brand-logo class="h-10 w-40" /></a>
+            <nav class="flex flex-wrap items-center justify-center gap-3 text-sm sm:justify-end"><a href="{{ route('pc-builder.index') }}" class="font-semibold text-blue-600">Arma tu PC</a><a href="{{ route('catalogo') }}" class="font-medium text-zinc-600 dark:text-zinc-300">Catálogo</a><a href="{{ route('cart.index') }}" class="rounded-lg border border-zinc-200 px-4 py-2 font-medium dark:border-zinc-700">Carrito ({{ array_sum(session('cart', [])) }})</a></nav>
         </div>
     </header>
 

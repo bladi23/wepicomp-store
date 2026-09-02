@@ -1,17 +1,5 @@
-@props([
-    'sidebar' => false,
-])
+@props(['sidebar' => false])
 
-@if($sidebar)
-    <flux:sidebar.brand name="WepiControl" {{ $attributes }}>
-        <x-slot name="logo" class="flex aspect-square size-8 items-center justify-center rounded-md bg-accent-content text-accent-foreground">
-            <x-app-logo-icon class="size-5 fill-current text-white dark:text-black" />
-        </x-slot>
-    </flux:sidebar.brand>
-@else
-    <flux:brand name="WepiControl" {{ $attributes }}>
-        <x-slot name="logo" class="flex aspect-square size-8 items-center justify-center rounded-md bg-accent-content text-accent-foreground">
-            <x-app-logo-icon class="size-5 fill-current text-white dark:text-black" />
-        </x-slot>
-    </flux:brand>
-@endif
+<a {{ $attributes->class('inline-flex items-center') }}>
+    <x-brand-logo :class="$sidebar ? 'h-8 w-32' : 'h-9 w-36'" />
+</a>
