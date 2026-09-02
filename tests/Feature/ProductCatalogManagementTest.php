@@ -25,6 +25,45 @@ class ProductCatalogManagementTest extends TestCase
         $this->get(route('catalogo'))->assertOk()->assertSee('Ryzen visible')->assertDontSee('Producto oculto')->assertDontSee('Categoría oculta');
     }
 
+    public function test_catalog_can_search_filter_sort_and_paginate_products(): void
+    {
+        $processors = Category::create(['name' => 'Procesadores', 'slug' => 'procesadores', 'active' => true]);
+        $memory = Category::create(['name' => 'Memorias', 'slug' => 'memorias', 'active' => true]);
+        $this->product($processors, ['nombre' => 'Ryzen económico', 'sku' => 'CPU-100', 'precio' => 150]);
+        $this->product($processors, ['nombre' => 'Ryzen potente', 'sku' => 'CPU-200', 'precio' => 450]);
+        $this->product($memory, ['nombre' => 'Memoria DDR5', 'sku' => 'RAM-100', 'precio' => 90]);
+
+        $response = $this->get(route('catalogo', [
+            'buscar' => 'Ryzen',
+            'categoria' => $processors->id,
+            'orden' => 'precio_desc',
+        ]));
+
+        $response->assertOk()
+            ->assertSeeInOrder(['Ryzen potente', 'Ryzen económico'])
+            ->assertDontSee('Memoria DDR5')
+            ->assertViewHas('productos', fn ($products) => $products->total() === 2);
+    }
+
+    public function test_catalog_searches_by_sku_and_description(): void
+    {
+        $category = Category::create(['name' => 'Procesadores', 'slug' => 'procesadores', 'active' => true]);
+        $this->product($category, ['nombre' => 'Producto especial', 'sku' => 'ABC-987', 'descripcion' => 'Ideal para edición profesional']);
+
+        $this->get(route('catalogo', ['buscar' => 'ABC-987']))->assertOk()->assertSee('Producto especial');
+        $this->get(route('catalogo', ['buscar' => 'edición profesional']))->assertOk()->assertSee('Producto especial');
+    }
+
+    public function test_public_product_detail_only_allows_published_products(): void
+    {
+        $category = Category::create(['name' => 'Procesadores', 'slug' => 'procesadores', 'active' => true]);
+        $visible = $this->product($category, ['nombre' => 'Ryzen visible', 'sku' => 'CPU-100']);
+        $hidden = $this->product($category, ['nombre' => 'Ryzen oculto', 'sku' => 'CPU-200', 'activo' => false]);
+
+        $this->get(route('catalogo.show', $visible))->assertOk()->assertSee('Ryzen visible')->assertSee('Disponible: 10 unidades');
+        $this->get(route('catalogo.show', $hidden))->assertNotFound();
+    }
+
     public function test_admin_and_employee_can_open_product_management_but_customer_cannot(): void
     {
         $this->actingAs(User::factory()->admin()->create())->get(route('products.index'))->assertOk();

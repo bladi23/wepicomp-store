@@ -29,10 +29,47 @@
             <p class="mt-4 text-zinc-600 dark:text-zinc-400">Consulta precios, características y disponibilidad actual del inventario de WepiComp.</p>
         </div>
 
+        <form method="GET" action="{{ route('catalogo') }}" class="mt-8 grid gap-3 rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 md:grid-cols-[minmax(0,1fr)_220px_220px_auto]">
+            <div>
+                <label for="buscar" class="sr-only">Buscar productos</label>
+                <input id="buscar" name="buscar" type="search" value="{{ request('buscar') }}" placeholder="Buscar por nombre, código o descripción" class="w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:border-zinc-700 dark:bg-zinc-950 dark:focus:ring-blue-950">
+            </div>
+            <div>
+                <label for="categoria" class="sr-only">Categoría</label>
+                <select id="categoria" name="categoria" class="w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 dark:border-zinc-700 dark:bg-zinc-950">
+                    <option value="">Todas las categorías</option>
+                    @foreach ($categorias as $categoria)
+                        <option value="{{ $categoria->id }}" @selected((string) request('categoria') === (string) $categoria->id)>{{ $categoria->name }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div>
+                <label for="orden" class="sr-only">Ordenar productos</label>
+                <select id="orden" name="orden" class="w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 dark:border-zinc-700 dark:bg-zinc-950">
+                    <option value="nombre_asc" @selected(request('orden', 'nombre_asc') === 'nombre_asc')>Nombre: A–Z</option>
+                    <option value="nombre_desc" @selected(request('orden') === 'nombre_desc')>Nombre: Z–A</option>
+                    <option value="precio_asc" @selected(request('orden') === 'precio_asc')>Precio: menor a mayor</option>
+                    <option value="precio_desc" @selected(request('orden') === 'precio_desc')>Precio: mayor a menor</option>
+                    <option value="recientes" @selected(request('orden') === 'recientes')>Más recientes</option>
+                </select>
+            </div>
+            <div class="flex gap-2">
+                <button type="submit" class="flex-1 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700">Aplicar</button>
+                @if (request()->hasAny(['buscar', 'categoria', 'orden']))
+                    <a href="{{ route('catalogo') }}" class="inline-flex items-center rounded-xl border border-zinc-300 px-4 py-3 text-sm font-medium text-zinc-600 dark:border-zinc-700 dark:text-zinc-300" aria-label="Limpiar filtros">Limpiar</a>
+                @endif
+            </div>
+        </form>
+
+        <div class="mt-5 flex items-center justify-between gap-4 text-sm text-zinc-500">
+            <p>{{ $productos->total() }} {{ $productos->total() === 1 ? 'producto encontrado' : 'productos encontrados' }}</p>
+            @if (request('buscar'))<p class="truncate">Resultados para “{{ request('buscar') }}”</p>@endif
+        </div>
+
         @if($productos->isEmpty())
-            <div class="mt-10 rounded-2xl border border-dashed border-zinc-300 bg-white p-10 text-center text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300">No hay productos disponibles en el catálogo.</div>
+            <div class="mt-6 rounded-2xl border border-dashed border-zinc-300 bg-white p-10 text-center text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"><p class="text-lg font-semibold text-zinc-900 dark:text-white">No encontramos productos</p><p class="mt-2 text-sm">Prueba con otra palabra o limpia los filtros seleccionados.</p><a href="{{ route('catalogo') }}" class="mt-5 inline-flex rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white">Ver todo el catálogo</a></div>
         @else
-            <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach($productos as $producto)
                     <article class="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900">
                         @if ($producto->imagen_path)
@@ -42,18 +79,16 @@
                         @endif
                         <div class="p-5">
                             <div class="flex items-start justify-between gap-3"><span class="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700 dark:bg-blue-950 dark:text-blue-300">{{ $producto->category->name }}</span><span class="font-mono text-xs text-zinc-400">{{ $producto->sku }}</span></div>
-                            <h2 class="mt-4 text-xl font-semibold">{{ $producto->nombre }}</h2>
+                            <h2 class="mt-4 text-xl font-semibold"><a href="{{ route('catalogo.show', $producto) }}" class="transition hover:text-blue-600">{{ $producto->nombre }}</a></h2>
                             @if ($producto->descripcion)<p class="mt-2 line-clamp-2 text-sm text-zinc-500 dark:text-zinc-400">{{ $producto->descripcion }}</p>@endif
                             <div class="mt-4 flex flex-wrap gap-2 text-xs text-zinc-600 dark:text-zinc-300">@if ($producto->socket)<span class="rounded bg-zinc-100 px-2 py-1 dark:bg-zinc-800">Socket {{ $producto->socket }}</span>@endif @if ($producto->tipo_ram)<span class="rounded bg-zinc-100 px-2 py-1 dark:bg-zinc-800">RAM {{ $producto->tipo_ram }}</span>@endif</div>
                             <div class="mt-5 flex items-end justify-between"><span class="text-3xl font-bold text-blue-600">${{ number_format((float) $producto->precio, 2) }}</span><span @class(['text-sm font-medium', 'text-emerald-600' => $producto->stock > 0, 'text-red-600' => $producto->stock <= 0])>{{ $producto->stock > 0 ? $producto->stock.' disponibles' : 'Agotado' }}</span></div>
-                            <form method="POST" action="{{ route('cart.store', $producto) }}" class="mt-5">
-                                @csrf
-                                <button type="submit" @disabled($producto->stock <= 0) @class(['w-full rounded-xl px-4 py-3 text-sm font-semibold text-white transition', 'bg-blue-600 hover:bg-blue-700' => $producto->stock > 0, 'cursor-not-allowed bg-zinc-400' => $producto->stock <= 0])>{{ $producto->stock > 0 ? 'Añadir al carrito' : 'Producto agotado' }}</button>
-                            </form>
+                            <div class="mt-5 grid grid-cols-2 gap-2"><a href="{{ route('catalogo.show', $producto) }}" class="inline-flex items-center justify-center rounded-xl border border-zinc-300 px-4 py-3 text-sm font-semibold text-zinc-700 transition hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800">Ver detalles</a><form method="POST" action="{{ route('cart.store', $producto) }}">@csrf<button type="submit" @disabled($producto->stock <= 0) @class(['h-full w-full rounded-xl px-4 py-3 text-sm font-semibold text-white transition', 'bg-blue-600 hover:bg-blue-700' => $producto->stock > 0, 'cursor-not-allowed bg-zinc-400' => $producto->stock <= 0])>{{ $producto->stock > 0 ? 'Añadir' : 'Agotado' }}</button></form></div>
                         </div>
                     </article>
                 @endforeach
             </div>
+            <div class="mt-8">{{ $productos->links() }}</div>
         @endif
     </main>
 </body>

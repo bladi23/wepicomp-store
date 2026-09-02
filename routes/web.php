@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [ProductController::class, 'index'])->name('home');
 Route::get('/catalogo', [ProductController::class, 'index'])->name('catalogo');
+Route::get('/producto/{product}', [ProductController::class, 'show'])->name('catalogo.show');
 Route::get('/carrito', [CartController::class, 'index'])->name('cart.index');
 Route::post('/carrito/{product}', [CartController::class, 'store'])->name('cart.store');
 Route::patch('/carrito/{product}', [CartController::class, 'update'])->name('cart.update');
