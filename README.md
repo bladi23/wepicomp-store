@@ -1,35 +1,134 @@
-# 💻 WepiComp Store - E-Commerce de Ensambles PC
+# WEPI COMP Store
 
-Plataforma de comercio electrónico para componentes de tecnología y ensambles "Pro" de PC Gamer. Construido con Laravel 11 y Blade.
+Aplicación web de comercio electrónico para consultar componentes tecnológicos, armar computadoras compatibles y registrar pedidos locales. El proyecto utiliza la identidad y la información comercial de WEPI COMP, empresa ubicada en Santo Domingo de los Tsáchilas, Ecuador.
 
-## 🛠️ Stack Tecnológico
-* **Backend:** PHP / Laravel 11
-* **Frontend:** Blade / TailwindCSS / Vite
-* **Base de Datos:** SQLite (Desarrollo Local)
+> **Alcance actual:** versión académica local. Registra pedidos y simula el proceso comercial, pero no cobra tarjetas, no emite comprobantes tributarios y todavía no se integra con PERCEO.
 
-## 🚀 Instalación Local (Para Nuevos Desarrolladores)
+## Funciones principales
 
-Sigue estos pasos para levantar el entorno en tu máquina:
+- Registro, inicio y cierre de sesión seguros.
+- Verificación de correo, recuperación de contraseña, sesiones y cookies.
+- Roles de administrador, empleado y cliente.
+- Gestión de empleados y registro de accesos.
+- CRUD de categorías y productos con imágenes, SKU, precio y stock.
+- Catálogo público con búsqueda, filtros, ordenamiento y paginación.
+- Ficha individual de producto.
+- Constructor **Arma tu PC** con reglas de compatibilidad.
+- Carrito basado en sesión.
+- Confirmación de pedidos con descuento de inventario.
+- Historial de pedidos para clientes y gestión de estados para el personal.
+- Restauración de stock al cancelar un pedido.
+- Página corporativa, sucursales, contacto, horarios y redes sociales.
+- Publicación administrativa de un PDF de garantías y postventa.
 
-1. **Clonar el repositorio:**
-   `git clone https://github.com/bladi23/wepicomp-store.git`
-2. **Entrar a la carpeta:**
-   `cd wepicomp-store`
-3. **Instalar dependencias de PHP:**
-   `composer install`
-4. **Instalar dependencias de Node/Frontend:**
-   `npm install`
-5. **Configurar el entorno:**
-   * Duplica el archivo `.env.example` y renómbralo a `.env`.
-   * Genera la llave de la aplicación: `php artisan key:generate`
-6. **Migrar y poblar la base de datos local:**
-   `php artisan migrate:fresh --seed`
-7. **Encender los servidores (Abre dos terminales):**
-   * Terminal 1 (Frontend): `npm run dev`
-   * Terminal 2 (Backend): `php artisan serve`
+## Tecnologías
 
-## 🌿 Reglas de GitFlow y Control de Versiones
+- PHP 8.4
+- Laravel 13
+- Livewire 4 y Flux 2
+- Blade y Tailwind CSS 4
+- Vite 8
+- SQLite para desarrollo local
+- PHPUnit 12
 
-* **NUNCA** se hace un commit directo a `main` o `develop`.
-* Cada nueva tarea debe tener su propia rama creada a partir de `develop` (Ej: `feature/carrito-compras`).
-* Al terminar una tarea, se debe abrir un **Pull Request (PR)** hacia `develop` para revisión de código.
+## Requisitos
+
+- PHP 8.4 con las extensiones requeridas por Laravel.
+- Composer.
+- Node.js y npm.
+- Git.
+
+## Instalación local
+
+```bash
+git clone https://github.com/bladi23/wepicomp-store.git
+cd wepicomp-store
+composer install
+```
+
+Crea el archivo de entorno y la base SQLite:
+
+```bash
+php -r "file_exists('.env') || copy('.env.example', '.env');"
+php -r "file_exists('database/database.sqlite') || touch('database/database.sqlite');"
+php artisan key:generate
+php artisan migrate --seed
+php artisan storage:link
+npm install
+npm run build
+```
+
+Para iniciar todos los servicios de desarrollo:
+
+```bash
+composer run dev
+```
+
+También se pueden iniciar por separado:
+
+```bash
+php artisan serve
+npm run dev
+```
+
+La aplicación estará disponible normalmente en `http://127.0.0.1:8000`.
+
+## Crear la primera cuenta administradora
+
+Ejecuta el comando interactivo para no guardar contraseñas en el historial del terminal:
+
+```bash
+php artisan wepicomp:create-admin
+```
+
+El administrador puede crear empleados desde el panel. Los clientes se registran desde la página pública.
+
+## Roles y permisos
+
+| Rol | Acceso principal |
+|---|---|
+| Administrador | Empleados, inventario, pedidos, accesos y garantías |
+| Empleado | Inventario, pedidos y documento de garantías |
+| Cliente | Catálogo, carrito, checkout local e historial de pedidos |
+| Visitante | Portada, catálogo, Arma tu PC, carrito e información pública |
+
+## Rutas para la demostración
+
+- `/` — portada comercial.
+- `/catalogo` — catálogo con filtros.
+- `/arma-tu-pc` — configurador de componentes.
+- `/carrito` — carrito de compras.
+- `/garantias` — información y PDF de garantías.
+- `/login` y `/register` — autenticación.
+- `/dashboard` — panel según el rol autenticado.
+
+Consulta el recorrido recomendado en [docs/GUIA_DEMOSTRACION.md](docs/GUIA_DEMOSTRACION.md).
+
+## Publicar el PDF de garantías
+
+1. Inicia sesión como administrador o empleado.
+2. Abre **Garantías** en el menú lateral.
+3. Selecciona un archivo PDF de hasta 10 MB.
+4. Presiona **Publicar PDF**.
+
+El documento se guarda en el disco público con un nombre estable y reemplaza la versión anterior.
+
+## Calidad y pruebas
+
+```bash
+php artisan test
+vendor/bin/pint --test
+npm run build
+```
+
+## Flujo de Git
+
+El desarrollo se integra en `develop`. Para nuevas tareas se recomienda crear una rama `feature/...`, abrir un pull request hacia `develop` y, después de validar una versión estable, fusionarla en `main`.
+
+## Evolución futura
+
+- Integración con la API de PERCEO para inventario y facturación.
+- Pasarela de pago real.
+- Tarifas y seguimiento de envíos.
+- Políticas legales definitivas.
+- Despliegue seguro en producción.
