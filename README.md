@@ -83,11 +83,11 @@ php artisan wepicomp:create-admin
 
 El administrador puede crear empleados desde el panel. Los clientes se registran desde la página pública.
 
-### Verificación de correo en desarrollo
+### Verificación de correo
 
-La instalación local usa `MAIL_MAILER=log`, por lo que los correos se escriben en `storage/logs/laravel.log` y no se envían a Internet. Con `LOCAL_EMAIL_VERIFICATION_ENABLED=true`, la pantalla de verificación muestra el botón **Verificar correo localmente**. Esta opción se bloquea automáticamente en producción.
+El registro requiere que el cliente abra el correo recibido y use el enlace firmado de verificación. El archivo `.env.example` incluye la configuración SMTP de Brevo. Antes de probarla se debe crear y validar el remitente, copiar el **SMTP login** en `MAIL_USERNAME` y la **SMTP key** en `MAIL_PASSWORD`. Estas credenciales solo pertenecen al archivo `.env` local y nunca deben incluirse en Git.
 
-Para producción se debe configurar un proveedor transaccional compatible con API u OAuth2 y cambiar `LOCAL_EMAIL_VERIFICATION_ENABLED=false`.
+Después de modificar el archivo `.env`, ejecutar `php artisan config:clear`. El botón **Reenviar correo de verificación** permite generar un enlace nuevo; cada enlace caduca en 60 minutos.
 
 ## Roles y permisos
 

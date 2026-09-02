@@ -6,7 +6,6 @@ use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CustomerOrderController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EmployeeController;
-use App\Http\Controllers\LocalEmailVerificationController;
 use App\Http\Controllers\OrderAdminController;
 use App\Http\Controllers\PcBuilderController;
 use App\Http\Controllers\ProductAdminController;
@@ -31,10 +30,6 @@ Route::post('/carrito/{product}', [CartController::class, 'store'])->name('cart.
 Route::patch('/carrito/{product}', [CartController::class, 'update'])->name('cart.update');
 Route::delete('/carrito/{product}', [CartController::class, 'destroy'])->name('cart.destroy');
 Route::delete('/carrito', [CartController::class, 'clear'])->name('cart.clear');
-
-Route::post('/email/verificar-localmente', LocalEmailVerificationController::class)
-    ->middleware(['auth', 'active'])
-    ->name('verification.local');
 
 Route::middleware(['auth', 'verified', 'active'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');

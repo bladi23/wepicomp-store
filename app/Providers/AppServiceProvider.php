@@ -7,6 +7,8 @@ use Carbon\CarbonImmutable;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
+use Illuminate\Auth\Notifications\VerifyEmail;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
@@ -29,7 +31,25 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+        $this->configureVerificationEmail();
         $this->recordAccessEvents();
+    }
+
+    /**
+     * Configure the customer-facing verification message.
+     */
+    protected function configureVerificationEmail(): void
+    {
+        VerifyEmail::toMailUsing(function (object $notifiable, string $url): MailMessage {
+            return (new MailMessage)
+                ->subject('Confirma tu cuenta en WepiComp Store')
+                ->greeting("¡Hola, {$notifiable->name}!")
+                ->line('Gracias por registrarte en WepiComp Store.')
+                ->line('Presiona el siguiente botón para confirmar tu correo electrónico y activar tu cuenta:')
+                ->action('Verificar mi correo', $url)
+                ->line('Este enlace caduca en 60 minutos. Si no creaste esta cuenta, puedes ignorar este mensaje.')
+                ->salutation('Equipo WepiComp');
+        });
     }
 
     /**
