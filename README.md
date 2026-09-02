@@ -83,6 +83,12 @@ php artisan wepicomp:create-admin
 
 El administrador puede crear empleados desde el panel. Los clientes se registran desde la página pública.
 
+### Verificación de correo en desarrollo
+
+La instalación local usa `MAIL_MAILER=log`, por lo que los correos se escriben en `storage/logs/laravel.log` y no se envían a Internet. Con `LOCAL_EMAIL_VERIFICATION_ENABLED=true`, la pantalla de verificación muestra el botón **Verificar correo localmente**. Esta opción se bloquea automáticamente en producción.
+
+Para producción se debe configurar un proveedor transaccional compatible con API u OAuth2 y cambiar `LOCAL_EMAIL_VERIFICATION_ENABLED=false`.
+
 ## Roles y permisos
 
 | Rol | Acceso principal |
