@@ -23,6 +23,9 @@ class StoreProductRequest extends FormRequest
             'stock' => ['required', 'integer', 'min:0', 'max:999999'],
             'socket' => ['nullable', 'string', 'max:50'],
             'tipo_ram' => ['nullable', 'string', 'max:50'],
+            'formato' => ['nullable', 'string', 'max:50'],
+            'potencia_w' => ['nullable', 'integer', 'min:0', 'max:5000'],
+            'potencia_recomendada_w' => ['nullable', 'integer', 'min:0', 'max:5000'],
             'imagen' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'activo' => ['nullable', 'boolean'],
         ];

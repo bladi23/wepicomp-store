@@ -8,7 +8,7 @@
     <header class="border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
         <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
             <a href="{{ route('home') }}" class="text-lg font-bold text-blue-600">WepiComp Store</a>
-            <nav class="flex items-center gap-3 text-sm"><a href="{{ route('catalogo') }}" class="font-medium text-zinc-600 dark:text-zinc-300">Catálogo</a><a href="{{ route('cart.index') }}" class="rounded-lg border border-zinc-200 px-4 py-2 font-medium dark:border-zinc-700">Carrito ({{ array_sum(session('cart', [])) }})</a></nav>
+            <nav class="flex items-center gap-3 text-sm"><a href="{{ route('pc-builder.index') }}" class="font-semibold text-blue-600">Arma tu PC</a><a href="{{ route('catalogo') }}" class="font-medium text-zinc-600 dark:text-zinc-300">Catálogo</a><a href="{{ route('cart.index') }}" class="rounded-lg border border-zinc-200 px-4 py-2 font-medium dark:border-zinc-700">Carrito ({{ array_sum(session('cart', [])) }})</a></nav>
         </div>
     </header>
 

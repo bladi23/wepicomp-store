@@ -9,6 +9,7 @@
         <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
             <a href="{{ route('home') }}" class="text-lg font-bold text-blue-600">WepiComp Store</a>
             <nav class="flex items-center gap-3 text-sm">
+                <a href="{{ route('pc-builder.index') }}" class="font-semibold text-blue-600">Arma tu PC</a>
                 <a href="{{ route('cart.index') }}" class="rounded-lg border border-zinc-200 px-4 py-2 font-medium text-zinc-700 dark:border-zinc-700 dark:text-zinc-200">Carrito ({{ array_sum(session('cart', [])) }})</a>
                 @auth
                     <a href="{{ route('dashboard') }}" class="rounded-lg bg-blue-600 px-4 py-2 font-medium text-white">Panel</a>

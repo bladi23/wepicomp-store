@@ -1,0 +1,89 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Category;
+use App\Models\Product;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class PcBuilderTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_builder_only_offers_motherboards_compatible_with_selected_cpu(): void
+    {
+        $cpu = $this->product('procesador', ['sku' => 'CPU-AM5', 'socket' => 'AM5']);
+        $compatible = $this->product('placa-madre', ['sku' => 'MB-AM5', 'nombre' => 'Placa compatible', 'socket' => 'AM5']);
+        $incompatible = $this->product('placa-madre', ['sku' => 'MB-INTEL', 'nombre' => 'Placa incompatible', 'socket' => 'LGA1700']);
+
+        $this->post(route('pc-builder.select', $cpu), ['step' => 'procesador'])->assertSessionHasNoErrors();
+        $this->get(route('pc-builder.index', ['paso' => 2]))
+            ->assertOk()
+            ->assertSee($compatible->nombre)
+            ->assertDontSee($incompatible->nombre);
+    }
+
+    public function test_changing_cpu_removes_later_selections(): void
+    {
+        $firstCpu = $this->product('procesador', ['sku' => 'CPU-1', 'socket' => 'AM5']);
+        $secondCpu = $this->product('procesador', ['sku' => 'CPU-2', 'socket' => 'LGA1700']);
+        $board = $this->product('placa-madre', ['sku' => 'MB-1', 'socket' => 'AM5']);
+
+        $this->withSession(['pc_builder' => ['procesador' => $firstCpu->id, 'placa-madre' => $board->id]])
+            ->post(route('pc-builder.select', $secondCpu), ['step' => 'procesador'])
+            ->assertSessionHas('pc_builder.procesador', $secondCpu->id)
+            ->assertSessionMissing('pc_builder.placa-madre');
+    }
+
+    public function test_complete_compatible_build_can_be_added_to_cart(): void
+    {
+        $products = collect([
+            'procesador' => $this->product('procesador', ['sku' => 'CPU-1', 'socket' => 'AM5', 'tipo_ram' => 'DDR5']),
+            'placa-madre' => $this->product('placa-madre', ['sku' => 'MB-1', 'socket' => 'AM5', 'tipo_ram' => 'DDR5', 'formato' => 'ATX']),
+            'memoria-ram' => $this->product('memoria-ram', ['sku' => 'RAM-1', 'tipo_ram' => 'DDR5']),
+            'almacenamiento' => $this->product('almacenamiento', ['sku' => 'SSD-1']),
+            'tarjeta-grafica' => $this->product('tarjeta-grafica', ['sku' => 'GPU-1', 'potencia_recomendada_w' => 650]),
+            'gabinete' => $this->product('gabinete', ['sku' => 'CASE-1', 'formato' => 'ATX']),
+            'fuente-poder' => $this->product('fuente-poder', ['sku' => 'PSU-1', 'potencia_w' => 750]),
+            'refrigeracion' => $this->product('refrigeracion', ['sku' => 'COOL-1', 'socket' => 'AM5,LGA1700']),
+        ]);
+
+        $this->withSession(['pc_builder' => $products->map->id->all()])
+            ->post(route('pc-builder.cart'))
+            ->assertRedirect(route('cart.index'))
+            ->assertSessionMissing('pc_builder');
+
+        foreach ($products as $product) {
+            $this->assertSame(1, session('cart.'.$product->id));
+        }
+    }
+
+    public function test_incomplete_build_cannot_be_added_to_cart(): void
+    {
+        $cpu = $this->product('procesador', ['sku' => 'CPU-1']);
+
+        $this->withSession(['pc_builder' => ['procesador' => $cpu->id]])
+            ->post(route('pc-builder.cart'))
+            ->assertSessionHasErrors('builder')
+            ->assertSessionMissing('cart');
+    }
+
+    private function product(string $categorySlug, array $attributes = []): Product
+    {
+        $category = Category::firstOrCreate(
+            ['slug' => $categorySlug],
+            ['name' => str($categorySlug)->replace('-', ' ')->title(), 'active' => true],
+        );
+
+        return Product::create(array_merge([
+            'category_id' => $category->id,
+            'sku' => strtoupper($categorySlug).'-001',
+            'nombre' => 'Producto '.$category->name,
+            'precio' => 100,
+            'stock' => 5,
+            'categoria' => $categorySlug,
+            'activo' => true,
+        ], $attributes));
+    }
+}
