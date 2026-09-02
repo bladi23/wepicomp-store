@@ -14,6 +14,27 @@ class ProductCatalogManagementTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_home_shows_only_published_catalog_content(): void
+    {
+        $category = Category::create(['name' => 'Procesadores', 'slug' => 'procesadores', 'active' => true]);
+        $hiddenCategory = Category::create(['name' => 'Categoría privada', 'slug' => 'privada', 'active' => false]);
+        $this->product($category, ['nombre' => 'Producto publicado', 'sku' => 'CPU-HOME-1']);
+        $this->product($category, ['nombre' => 'Producto oculto', 'sku' => 'CPU-HOME-2', 'activo' => false]);
+        $this->product($hiddenCategory, ['nombre' => 'Producto privado', 'sku' => 'CPU-HOME-3']);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('Transformando tu mundo con tecnología innovadora')
+            ->assertSee('099 100 4204')
+            ->assertSee('wepicomp@hotmail.com')
+            ->assertSee('Av. Esmeraldas')
+            ->assertSee('Producto publicado')
+            ->assertSee('Procesadores')
+            ->assertDontSee('Producto oculto')
+            ->assertDontSee('Producto privado')
+            ->assertDontSee('Categoría privada');
+    }
+
     public function test_public_catalog_only_shows_active_products_from_active_categories(): void
     {
         $category = Category::create(['name' => 'Procesadores', 'slug' => 'procesadores', 'active' => true]);

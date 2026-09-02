@@ -9,6 +9,27 @@ use Illuminate\View\View;
 
 class ProductController extends Controller
 {
+    public function home(): View
+    {
+        $categorias = Category::query()
+            ->where('active', true)
+            ->whereHas('products', fn ($query) => $query->where('activo', true))
+            ->withCount(['products' => fn ($query) => $query->where('activo', true)])
+            ->orderBy('name')
+            ->limit(8)
+            ->get();
+
+        $productos = Product::query()
+            ->with('category')
+            ->where('activo', true)
+            ->whereHas('category', fn ($query) => $query->where('active', true))
+            ->latest()
+            ->limit(6)
+            ->get();
+
+        return view('home', compact('categorias', 'productos'));
+    }
+
     public function index(Request $request): View
     {
         $filters = $request->validate([

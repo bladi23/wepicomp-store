@@ -35,6 +35,9 @@
                         <flux:sidebar.item icon="clipboard-document-list" :href="route('orders.index')" :current="request()->routeIs('orders.*')" wire:navigate>
                             Pedidos
                         </flux:sidebar.item>
+                        <flux:sidebar.item icon="document-text" :href="route('warranty.admin.edit')" :current="request()->routeIs('warranty.admin.*')" wire:navigate>
+                            Garantías
+                        </flux:sidebar.item>
                     </flux:sidebar.group>
                 @endif
                 @if (auth()->user()->isCustomer())

@@ -10,11 +10,12 @@ use App\Http\Controllers\OrderAdminController;
 use App\Http\Controllers\PcBuilderController;
 use App\Http\Controllers\ProductAdminController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\WarrantyController;
 use Illuminate\Support\Facades\Route;
 
 // cuando esten en la raiz de la web, se va ejecutar la funcioin index del controlador ProductController
 
-Route::get('/', [ProductController::class, 'index'])->name('home');
+Route::get('/', [ProductController::class, 'home'])->name('home');
 Route::get('/catalogo', [ProductController::class, 'index'])->name('catalogo');
 Route::get('/producto/{product}', [ProductController::class, 'show'])->name('catalogo.show');
 Route::get('/arma-tu-pc', [PcBuilderController::class, 'index'])->name('pc-builder.index');
@@ -22,6 +23,8 @@ Route::post('/arma-tu-pc/seleccionar/{product}', [PcBuilderController::class, 's
 Route::delete('/arma-tu-pc/seleccion/{step}', [PcBuilderController::class, 'remove'])->name('pc-builder.remove');
 Route::delete('/arma-tu-pc', [PcBuilderController::class, 'clear'])->name('pc-builder.clear');
 Route::post('/arma-tu-pc/carrito', [PcBuilderController::class, 'addToCart'])->name('pc-builder.cart');
+Route::get('/garantias', [WarrantyController::class, 'show'])->name('warranty.show');
+Route::get('/garantias/documento', [WarrantyController::class, 'document'])->name('warranty.document');
 Route::get('/carrito', [CartController::class, 'index'])->name('cart.index');
 Route::post('/carrito/{product}', [CartController::class, 'store'])->name('cart.store');
 Route::patch('/carrito/{product}', [CartController::class, 'update'])->name('cart.update');
@@ -54,6 +57,8 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
         Route::get('pedidos', [OrderAdminController::class, 'index'])->name('orders.index');
         Route::get('pedidos/{order}', [OrderAdminController::class, 'show'])->name('orders.show');
         Route::patch('pedidos/{order}/estado', [OrderAdminController::class, 'updateStatus'])->name('orders.status');
+        Route::get('garantias/administrar', [WarrantyController::class, 'edit'])->name('warranty.admin.edit');
+        Route::post('garantias/administrar', [WarrantyController::class, 'update'])->name('warranty.admin.update');
     });
 
     Route::middleware('admin')->group(function () {
