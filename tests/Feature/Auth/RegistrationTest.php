@@ -62,4 +62,21 @@ class RegistrationTest extends TestCase
         $this->assertTrue($customer->isCustomer());
         $this->assertFalse($customer->isAdmin());
     }
+
+    public function test_duplicate_email_displays_a_clear_message_in_spanish(): void
+    {
+        User::factory()->create(['email' => 'cliente@example.com']);
+
+        $response = $this->from(route('register'))->post(route('register.store'), [
+            'name' => 'Cliente repetido',
+            'email' => 'cliente@example.com',
+            'password' => 'password',
+            'password_confirmation' => 'password',
+        ]);
+
+        $response->assertRedirect(route('register'))
+            ->assertSessionHasErrors([
+                'email' => 'Este correo electrónico ya está registrado. Inicia sesión con tu cuenta.',
+            ]);
+    }
 }

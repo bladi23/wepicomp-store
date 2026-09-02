@@ -19,10 +19,16 @@ class CreateNewUser implements CreatesNewUsers
      */
     public function create(array $input): User
     {
-        Validator::make($input, [
-            ...$this->profileRules(),
-            'password' => $this->passwordRules(),
-        ])->validate();
+        Validator::make(
+            $input,
+            [
+                ...$this->profileRules(),
+                'password' => $this->passwordRules(),
+            ],
+            [
+                'email.unique' => 'Este correo electrónico ya está registrado. Inicia sesión con tu cuenta.',
+            ],
+        )->validate();
 
         return User::create([
             'name' => $input['name'],
