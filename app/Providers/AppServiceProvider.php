@@ -2,9 +2,14 @@
 
 namespace App\Providers;
 
+use App\Models\AccessLog;
 use Carbon\CarbonImmutable;
+use Illuminate\Auth\Events\Failed;
+use Illuminate\Auth\Events\Login;
+use Illuminate\Auth\Events\Logout;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -24,6 +29,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+        $this->recordAccessEvents();
     }
 
     /**
@@ -46,5 +52,50 @@ class AppServiceProvider extends ServiceProvider
                 ->uncompromised()
             : null,
         );
+    }
+
+    protected function recordAccessEvents(): void
+    {
+        Event::listen(Login::class, function (Login $event): void {
+            $event->user->forceFill([
+                'last_login_at' => now(),
+                'last_login_ip' => request()->ip(),
+            ])->save();
+
+            AccessLog::create([
+                'user_id' => $event->user->getAuthIdentifier(),
+                'email' => $event->user->email,
+                'event' => 'login',
+                'ip_address' => request()->ip(),
+                'user_agent' => request()->userAgent(),
+                'occurred_at' => now(),
+            ]);
+        });
+
+        Event::listen(Logout::class, function (Logout $event): void {
+            if (! $event->user) {
+                return;
+            }
+
+            AccessLog::create([
+                'user_id' => $event->user->getAuthIdentifier(),
+                'email' => $event->user->email,
+                'event' => 'logout',
+                'ip_address' => request()->ip(),
+                'user_agent' => request()->userAgent(),
+                'occurred_at' => now(),
+            ]);
+        });
+
+        Event::listen(Failed::class, function (Failed $event): void {
+            AccessLog::create([
+                'user_id' => $event->user?->getAuthIdentifier(),
+                'email' => (string) ($event->credentials['email'] ?? ''),
+                'event' => 'failed',
+                'ip_address' => request()->ip(),
+                'user_agent' => request()->userAgent(),
+                'occurred_at' => now(),
+            ]);
+        });
     }
 }

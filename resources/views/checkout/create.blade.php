@@ -1,0 +1,13 @@
+<x-layouts::app title="Confirmar pedido">
+    <div class="mx-auto w-full max-w-6xl"><div><p class="text-sm font-medium text-blue-600 dark:text-blue-400">Compra local</p><h1 class="mt-1 text-2xl font-semibold text-zinc-950 dark:text-white">Confirmar pedido</h1><p class="mt-1 text-sm text-zinc-500">Completa los datos de contacto y entrega.</p></div>
+        @if ($errors->any())<div class="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{{ $errors->first() }}</div>@endif
+        <div class="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_340px]">
+            <form method="POST" action="{{ route('checkout.store') }}" class="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">@csrf
+                <div class="grid gap-5 sm:grid-cols-2"><flux:input name="customer_name" label="Nombre completo" :value="old('customer_name', auth()->user()->name)" required /><flux:input name="customer_email" label="Correo" type="email" :value="old('customer_email', auth()->user()->email)" required /><flux:input name="customer_phone" label="Teléfono" :value="old('customer_phone')" required /><div class="sm:col-span-2"><flux:textarea name="delivery_address" label="Dirección de entrega" rows="3" required>{{ old('delivery_address') }}</flux:textarea></div><div class="sm:col-span-2"><flux:textarea name="notes" label="Notas (opcional)" rows="2">{{ old('notes') }}</flux:textarea></div></div>
+                <div class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900"><strong>Demostración académica:</strong> no se solicitarán datos de tarjeta. El pedido quedará pendiente para gestión interna.</div>
+                <div class="mt-6 flex justify-end gap-3"><flux:button :href="route('cart.index')" variant="ghost">Volver al carrito</flux:button><flux:button type="submit" variant="primary">Registrar pedido</flux:button></div>
+            </form>
+            <aside class="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-700 dark:bg-zinc-900"><h2 class="font-semibold">Resumen del pedido</h2><div class="mt-4 space-y-3">@foreach ($items as $item)<div class="flex justify-between gap-4 text-sm"><span class="text-zinc-600 dark:text-zinc-300">{{ $item->cart_quantity }} × {{ $item->nombre }}</span><span class="font-medium">${{ number_format($item->cart_line_total, 2) }}</span></div>@endforeach</div><div class="mt-5 flex justify-between border-t border-zinc-200 pt-5 text-lg font-bold dark:border-zinc-700"><span>Total</span><span>${{ number_format($subtotal, 2) }}</span></div></aside>
+        </div>
+    </div>
+</x-layouts::app>

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Auth;
 
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Fortify\Features;
 use Tests\TestCase;
@@ -37,5 +38,28 @@ class RegistrationTest extends TestCase
             ->assertRedirect(route('dashboard', absolute: false));
 
         $this->assertAuthenticated();
+        $customer = User::where('email', 'test@example.com')->firstOrFail();
+
+        $this->assertTrue($customer->isCustomer());
+        $this->assertNull($customer->email_verified_at);
+    }
+
+    public function test_public_registration_remains_available_for_customers(): void
+    {
+        User::factory()->admin()->create();
+
+        $response = $this->post(route('register.store'), [
+            'name' => 'Second User',
+            'email' => 'second@example.com',
+            'password' => 'password',
+            'password_confirmation' => 'password',
+        ]);
+
+        $response->assertSessionHasNoErrors();
+
+        $customer = User::where('email', 'second@example.com')->firstOrFail();
+
+        $this->assertTrue($customer->isCustomer());
+        $this->assertFalse($customer->isAdmin());
     }
 }

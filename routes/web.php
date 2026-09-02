@@ -1,5 +1,13 @@
 <?php
 
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\CustomerOrderController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\OrderAdminController;
+use App\Http\Controllers\ProductAdminController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
@@ -7,9 +15,46 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [ProductController::class, 'index'])->name('home');
 Route::get('/catalogo', [ProductController::class, 'index'])->name('catalogo');
+Route::get('/carrito', [CartController::class, 'index'])->name('cart.index');
+Route::post('/carrito/{product}', [CartController::class, 'store'])->name('cart.store');
+Route::patch('/carrito/{product}', [CartController::class, 'update'])->name('cart.update');
+Route::delete('/carrito/{product}', [CartController::class, 'destroy'])->name('cart.destroy');
+Route::delete('/carrito', [CartController::class, 'clear'])->name('cart.clear');
 
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::view('dashboard', 'dashboard')->name('dashboard');
+Route::middleware(['auth', 'verified', 'active'])->group(function () {
+    Route::get('dashboard', DashboardController::class)->name('dashboard');
+
+    Route::middleware('customer')->group(function () {
+        Route::get('finalizar-pedido', [CheckoutController::class, 'create'])->name('checkout.create');
+        Route::post('finalizar-pedido', [CheckoutController::class, 'store'])->name('checkout.store');
+        Route::get('mis-pedidos', [CustomerOrderController::class, 'index'])->name('customer.orders.index');
+        Route::get('mis-pedidos/{order}', [CustomerOrderController::class, 'show'])->name('customer.orders.show');
+    });
+
+    Route::middleware('staff')->group(function () {
+        Route::get('productos', [ProductAdminController::class, 'index'])->name('products.index');
+        Route::get('productos/crear', [ProductAdminController::class, 'create'])->name('products.create');
+        Route::post('productos', [ProductAdminController::class, 'store'])->name('products.store');
+        Route::get('productos/{product}/editar', [ProductAdminController::class, 'edit'])->name('products.edit');
+        Route::put('productos/{product}', [ProductAdminController::class, 'update'])->name('products.update');
+        Route::delete('productos/{product}', [ProductAdminController::class, 'destroy'])->name('products.destroy');
+
+        Route::get('categorias', [CategoryController::class, 'index'])->name('categories.index');
+        Route::post('categorias', [CategoryController::class, 'store'])->name('categories.store');
+        Route::put('categorias/{category}', [CategoryController::class, 'update'])->name('categories.update');
+        Route::delete('categorias/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
+
+        Route::get('pedidos', [OrderAdminController::class, 'index'])->name('orders.index');
+        Route::get('pedidos/{order}', [OrderAdminController::class, 'show'])->name('orders.show');
+        Route::patch('pedidos/{order}/estado', [OrderAdminController::class, 'updateStatus'])->name('orders.status');
+    });
+
+    Route::middleware('admin')->group(function () {
+        Route::get('empleados', [EmployeeController::class, 'index'])->name('employees.index');
+        Route::post('empleados', [EmployeeController::class, 'store'])->name('employees.store');
+        Route::patch('empleados/{employee}/estado', [EmployeeController::class, 'updateStatus'])->name('employees.status');
+        Route::post('empleados/{employee}/restablecer-clave', [EmployeeController::class, 'sendPasswordReset'])->name('employees.password-reset');
+    });
 });
 
 require __DIR__.'/settings.php';

@@ -8,10 +8,13 @@ class ProductController extends Controller
 {
     public function index()
     {
-        // Traemos todo el inventario de la base de datos.
-        $productos = Product::all();
+        $productos = Product::query()
+            ->with('category')
+            ->where('activo', true)
+            ->whereHas('category', fn ($query) => $query->where('active', true))
+            ->orderBy('nombre')
+            ->get();
 
-        // Enviamos todo eso a una vista "catalogo"
         return view('catalogo', compact('productos'));
     }
 }
