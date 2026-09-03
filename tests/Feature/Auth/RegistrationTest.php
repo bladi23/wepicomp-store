@@ -79,4 +79,34 @@ class RegistrationTest extends TestCase
                 'email' => 'Este correo electrónico ya está registrado. Inicia sesión con tu cuenta.',
             ]);
     }
+
+    public function test_short_password_displays_a_clear_message_in_spanish(): void
+    {
+        $response = $this->from(route('register'))->post(route('register.store'), [
+            'name' => 'Cliente de prueba',
+            'email' => 'cliente@example.com',
+            'password' => '1234',
+            'password_confirmation' => '1234',
+        ]);
+
+        $response->assertRedirect(route('register'))
+            ->assertSessionHasErrors([
+                'password' => 'La contraseña debe tener al menos 8 caracteres.',
+            ]);
+    }
+
+    public function test_password_confirmation_displays_a_clear_message_in_spanish(): void
+    {
+        $response = $this->from(route('register'))->post(route('register.store'), [
+            'name' => 'Cliente de prueba',
+            'email' => 'cliente@example.com',
+            'password' => 'password',
+            'password_confirmation' => 'otra-clave',
+        ]);
+
+        $response->assertRedirect(route('register'))
+            ->assertSessionHasErrors([
+                'password' => 'La confirmación de la contraseña no coincide.',
+            ]);
+    }
 }

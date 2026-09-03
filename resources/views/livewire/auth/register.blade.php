@@ -38,6 +38,7 @@
                 required
                 autocomplete="new-password"
                 placeholder="Contraseña"
+                description="Debe contener al menos 8 caracteres."
                 passwordrules="{{ \Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString() }}"
                 viewable
             />
