@@ -85,7 +85,9 @@ El administrador puede crear empleados desde el panel. Los clientes se registran
 
 ### Verificación de correo
 
-El registro requiere que el cliente abra el correo recibido y use el enlace firmado de verificación. El archivo `.env.example` incluye la configuración SMTP de Brevo. Antes de probarla se debe crear y validar el remitente, copiar el **SMTP login** en `MAIL_USERNAME` y la **SMTP key** en `MAIL_PASSWORD`. Estas credenciales solo pertenecen al archivo `.env` local y nunca deben incluirse en Git.
+El registro requiere que el cliente abra el correo recibido y use el enlace firmado de verificación. Para la demostración local, el archivo `.env.example` incluye la configuración SMTP de Gmail. La cuenta remitente debe tener activada la verificación en dos pasos y utilizar una **contraseña de aplicación** de Google en `MAIL_PASSWORD`; nunca se debe usar la contraseña normal de Gmail.
+
+El correo de Gmail se coloca en `MAIL_USERNAME` y `MAIL_FROM_ADDRESS`. La contraseña de aplicación solo pertenece a `MAIL_PASSWORD` dentro del archivo `.env` local y nunca debe incluirse en Git. Para producción se recomienda reemplazar este mecanismo de demostración por un proveedor transaccional o una cuenta del dominio empresarial con SPF, DKIM y DMARC configurados.
 
 Después de modificar el archivo `.env`, ejecutar `php artisan config:clear`. El botón **Reenviar correo de verificación** permite generar un enlace nuevo; cada enlace caduca en 60 minutos.
 
