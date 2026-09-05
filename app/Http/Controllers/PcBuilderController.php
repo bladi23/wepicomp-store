@@ -15,17 +15,22 @@ class PcBuilderController extends Controller
     {
         $steps = $builder->steps();
         $selected = $builder->selected();
+        $complete = $builder->isComplete();
+        $showSummary = $request->boolean('resumen') && $complete;
         $firstIncomplete = collect($steps)->search(fn (array $step) => ! $builder->isStepComplete($step['slug']));
         $maximumStep = $firstIncomplete === false ? count($steps) : $firstIncomplete + 1;
         $currentNumber = min(max((int) $request->integer('paso', 1), 1), $maximumStep);
         $currentStep = $steps[$currentNumber - 1];
-        $options = $builder->options($currentStep['slug'], $request->only(['buscar', 'tipo']));
+        $options = $showSummary
+            ? collect()
+            : $builder->options($currentStep['slug'], $request->only(['buscar', 'tipo']));
 
         return view('pc-builder.index', [
             'steps' => $steps,
             'selected' => $selected,
             'currentStep' => $currentStep,
             'currentNumber' => $currentNumber,
+            'showSummary' => $showSummary,
             'options' => $options,
             'quantityLimits' => $options->mapWithKeys(fn (Product $product) => [
                 $product->id => $builder->maxQuantity($currentStep['slug'], $product),
@@ -34,7 +39,7 @@ class PcBuilderController extends Controller
                 ? $builder->maxQuantity($currentStep['slug'], $selected->get($currentStep['slug']))
                 : 1,
             'total' => $builder->total(),
-            'complete' => $builder->isComplete(),
+            'complete' => $complete,
             'usesIncludedCooler' => $builder->usesIncludedCooler(),
             'quantities' => $builder->quantities(),
         ]);
@@ -51,7 +56,12 @@ class PcBuilderController extends Controller
             return back()->withErrors(['builder' => 'Este componente no es compatible con la configuración actual.']);
         }
 
-        return redirect()->route('pc-builder.index', ['paso' => min($index + 2, $steps->count())])
+        $nextStep = min($index + 2, $steps->count());
+        $destination = $index === $steps->count() - 1 && $builder->isComplete()
+            ? ['resumen' => 1]
+            : ['paso' => $nextStep];
+
+        return redirect()->route('pc-builder.index', $destination)
             ->with('status', 'Componente seleccionado correctamente.');
     }
 

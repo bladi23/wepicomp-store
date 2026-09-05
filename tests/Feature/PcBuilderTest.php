@@ -172,6 +172,27 @@ class PcBuilderTest extends TestCase
             ->assertSessionHasErrors('builder');
     }
 
+    public function test_complete_build_can_open_a_final_summary(): void
+    {
+        $products = collect([
+            'procesador' => $this->product('procesador', ['sku' => 'CPU-SUMMARY', 'socket' => 'AM5', 'tipo_ram' => 'DDR5']),
+            'placa-madre' => $this->product('placa-madre', ['sku' => 'MB-SUMMARY', 'socket' => 'AM5', 'tipo_ram' => 'DDR5', 'formato' => 'ATX']),
+            'memoria-ram' => $this->product('memoria-ram', ['sku' => 'RAM-SUMMARY', 'tipo_ram' => 'DDR5']),
+            'almacenamiento' => $this->product('almacenamiento', ['sku' => 'SSD-SUMMARY']),
+            'tarjeta-grafica' => $this->product('tarjeta-grafica', ['sku' => 'GPU-SUMMARY', 'potencia_recomendada_w' => 650]),
+            'gabinete' => $this->product('gabinete', ['sku' => 'CASE-SUMMARY', 'formato' => 'ATX']),
+            'fuente-poder' => $this->product('fuente-poder', ['sku' => 'PSU-SUMMARY', 'potencia_w' => 750]),
+            'refrigeracion' => $this->product('refrigeracion', ['sku' => 'COOL-SUMMARY', 'socket' => 'AM5']),
+        ]);
+
+        $this->withSession(['pc_builder' => $products->map->id->all()])
+            ->get(route('pc-builder.index', ['resumen' => 1]))
+            ->assertOk()
+            ->assertSee('Resumen de tu build')
+            ->assertSee('Agregar al carrito')
+            ->assertSee('Continuar sin monitor');
+    }
+
     private function product(string $categorySlug, array $attributes = []): Product
     {
         $category = Category::firstOrCreate(

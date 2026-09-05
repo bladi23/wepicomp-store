@@ -97,6 +97,7 @@ class CartAndOrderFlowTest extends TestCase
         $this->assertEquals(17, $order->payment_surcharge);
         $this->assertEquals(20, $order->shipping_cost);
         $this->assertEquals(137, $order->total);
+        $this->assertSame('approved', $order->payment_status);
     }
 
     public function test_current_product_discount_is_preserved_in_cart_and_order(): void
@@ -131,12 +132,30 @@ class CartAndOrderFlowTest extends TestCase
             ->withSession(['cart' => [$product->id => 1]])
             ->post(route('checkout.store'), $this->orderData([
                 'payment_method' => 'bank_transfer',
-                'receipt' => UploadedFile::fake()->image('comprobante.jpg'),
+                'receipt' => UploadedFile::fake()->image('comprobante.jpg')->size(4000),
             ]))->assertSessionHasNoErrors();
 
         $order = Order::firstOrFail();
         $this->assertSame('pending_review', $order->payment_status);
         Storage::disk('local')->assertExists($order->receipt_path);
+    }
+
+    public function test_oversized_receipt_displays_a_clear_message(): void
+    {
+        $product = $this->product(['precio' => 100]);
+        $customer = User::factory()->create(['role' => User::ROLE_CUSTOMER]);
+
+        $this->actingAs($customer)
+            ->withSession(['cart' => [$product->id => 1]])
+            ->post(route('checkout.store'), $this->orderData([
+                'payment_method' => 'bank_transfer',
+                'receipt' => UploadedFile::fake()->image('comprobante.jpg')->size(6000),
+            ]))
+            ->assertSessionHasErrors([
+                'receipt' => 'El comprobante no puede pesar más de 5 MB.',
+            ]);
+
+        $this->assertDatabaseCount('orders', 0);
     }
 
     public function test_free_shipping_coupon_removes_tramaco_cost(): void

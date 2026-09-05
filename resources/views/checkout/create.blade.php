@@ -44,8 +44,8 @@
                 <section class="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
                     <h2 class="text-lg font-semibold">3. Forma de pago</h2>
                     <div class="mt-5 grid gap-3">
-                        @foreach(['cash' => 'Efectivo', 'bank_transfer' => 'Depósito o transferencia', 'card_demo' => 'Tarjeta (simulación académica)'] as $value => $label)
-                            <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-zinc-200 p-4 hover:border-blue-400 dark:border-zinc-700"><input type="radio" name="payment_method" value="{{ $value }}" class="mt-1" @checked(old('payment_method', 'bank_transfer') === $value)><span><strong>{{ $label }}</strong><small class="mt-1 block text-zinc-500">{{ $value === 'card_demo' ? 'El precio mostrado incluye impuestos e intereses.' : ($value === 'cash' ? 'Pago coordinado directamente con WepiComp.' : 'Requiere cargar el comprobante para revisión.') }}</small></span></label>
+                        @foreach(['cash' => 'Efectivo', 'bank_transfer' => 'Depósito o transferencia', 'card_demo' => 'Tarjeta (pago demo)'] as $value => $label)
+                            <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-zinc-200 p-4 hover:border-blue-400 dark:border-zinc-700"><input type="radio" name="payment_method" value="{{ $value }}" class="mt-1" @checked(old('payment_method', 'bank_transfer') === $value)><span><strong>{{ $label }}</strong><small class="mt-1 block text-zinc-500">{{ $value === 'card_demo' ? 'Simula una aprobación inmediata. No procesa dinero real; incluye impuestos e intereses.' : ($value === 'cash' ? 'Pago coordinado directamente con WepiComp.' : 'Requiere cargar el comprobante para revisión.') }}</small></span></label>
                         @endforeach
                         <div class="rounded-xl border border-dashed border-zinc-300 p-4 text-sm text-zinc-500"><strong>PayPal Sandbox</strong><br>El precio incluirá impuestos e intereses. Se habilitará al configurar la captura segura desde Laravel.</div>
                     </div>
@@ -58,7 +58,7 @@
                             @endforeach
                         </div>
                         <dl class="mt-4 grid gap-1"><div><strong>Titular:</strong> {{ config('company.bank_holder') }}</div><div><strong>RUC:</strong> {{ config('company.ruc') }}</div><div><strong>Correo:</strong> {{ config('company.email') }}</div><div><strong>Celular:</strong> {{ config('company.phone_display') }}</div></dl>
-                        <div class="mt-4 grid gap-4 sm:grid-cols-2"><flux:input name="payment_reference" label="Número de comprobante (opcional)" :value="old('payment_reference')" /><div><label for="receipt" class="mb-2 block text-sm font-medium">Comprobante (JPG, PNG o PDF)</label><input id="receipt" name="receipt" type="file" accept="image/jpeg,image/png,application/pdf" class="block w-full rounded-lg border border-blue-200 bg-white p-2 text-sm"></div></div>
+                        <div class="mt-4 grid gap-4 sm:grid-cols-2"><flux:input name="payment_reference" label="Número de comprobante (opcional)" :value="old('payment_reference')" /><div><label for="receipt" class="mb-2 block text-sm font-medium">Comprobante (JPG, PNG o PDF)</label><input id="receipt" name="receipt" type="file" accept="image/jpeg,image/png,application/pdf" class="block w-full rounded-lg border border-blue-200 bg-white p-2 text-sm"><p class="mt-1 text-xs text-blue-800">Tamaño máximo: 5 MB.</p></div></div>
                     </div>
 
                     <div class="mt-5"><flux:input name="promotion_code" label="Cupón de envío (opcional)" :value="old('promotion_code')" placeholder="ENVIOGRATIS" /></div>

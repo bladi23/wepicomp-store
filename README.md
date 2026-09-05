@@ -14,6 +14,7 @@ Aplicación web de comercio electrónico para consultar componentes tecnológico
 - Catálogo público con búsqueda, filtros, ordenamiento y paginación.
 - Ficha individual de producto.
 - Constructor **Arma tu PC** con reglas de compatibilidad.
+- Navegación Atrás/Siguiente y resumen final de la configuración antes de enviarla al carrito.
 - Carrito basado en sesión.
 - Confirmación de pedidos con descuento de inventario.
 - Historial de pedidos para clientes y gestión de estados para el personal.
@@ -34,6 +35,7 @@ Aplicación web de comercio electrónico para consultar componentes tecnológico
 ## Requisitos
 
 - PHP 8.4 con las extensiones requeridas por Laravel.
+- `upload_max_filesize` de PHP configurado en 6 MB o más para admitir comprobantes de hasta 5 MB.
 - Composer.
 - Node.js y npm.
 - Git.
@@ -134,6 +136,8 @@ Consulta los criterios y el procedimiento de entrega en [docs/GUIA_IMAGENES_PROD
 - `WEPI_FREE_SHIPPING=true` activa una promoción global y muestra el aviso en la tienda.
 - Los números bancarios incluidos son ficticios y están identificados como demostrativos.
 - Los comprobantes se guardan en almacenamiento privado y solo el personal puede descargarlos.
+- Si se modifica `php.ini`, se debe reiniciar `php artisan serve` para aplicar el nuevo límite de carga.
+- La opción **Tarjeta (pago demo)** simula una aprobación y no procesa dinero real.
 - PayPal Sandbox permanece deshabilitado hasta configurar credenciales y captura del lado del servidor.
 
 ## Calidad y pruebas

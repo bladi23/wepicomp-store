@@ -85,7 +85,7 @@ class Order extends Model
         return [
             'cash' => 'Efectivo',
             'bank_transfer' => 'Depósito o transferencia',
-            'card_demo' => 'Tarjeta (demostración)',
+            'card_demo' => 'Tarjeta (pago demo)',
             'paypal_sandbox' => 'PayPal Sandbox',
         ];
     }

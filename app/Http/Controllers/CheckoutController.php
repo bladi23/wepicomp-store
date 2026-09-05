@@ -110,7 +110,11 @@ class CheckoutController extends Controller
                     'payment_method' => $paymentMethod,
                     'payment_surcharge' => $surcharge,
                     'payment_surcharge_rate' => $surchargeRate,
-                    'payment_status' => $paymentMethod === 'bank_transfer' ? 'pending_review' : 'pending',
+                    'payment_status' => match ($paymentMethod) {
+                        'bank_transfer' => 'pending_review',
+                        'card_demo' => 'approved',
+                        default => 'pending',
+                    },
                     'payment_reference' => $request->string('payment_reference')->toString() ?: null,
                     'receipt_path' => $receiptPath,
                     'receipt_original_name' => $request->file('receipt')?->getClientOriginalName(),
