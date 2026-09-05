@@ -10,6 +10,8 @@ class PcBuilder
 {
     private const SESSION_KEY = 'pc_builder';
 
+    private const QUANTITIES_KEY = 'pc_builder_quantities';
+
     public function steps(): array
     {
         return [
@@ -34,6 +36,56 @@ class PcBuilder
         }
 
         return Product::query()->with('category')->whereIn('id', $ids)->get()->keyBy('category.slug');
+    }
+
+    public function quantities(): array
+    {
+        return session(self::QUANTITIES_KEY, []);
+    }
+
+    public function quantity(string $slug): int
+    {
+        return max(1, (int) session(self::QUANTITIES_KEY.'.'.$slug, 1));
+    }
+
+    public function maxQuantity(string $slug, Product $product): int
+    {
+        if ($slug === 'almacenamiento') {
+            return min(2, $product->stock);
+        }
+
+        if ($slug !== 'memoria-ram') {
+            return 1;
+        }
+
+        $board = $this->selected()->get('placa-madre');
+        $slotLimit = (int) ($board?->ram_slots ?: 1);
+        $capacityLimit = $slotLimit;
+
+        if ($board?->ram_max_capacity_gb && $product->ram_module_capacity_gb) {
+            $capacityLimit = max(1, intdiv($board->ram_max_capacity_gb, $product->ram_module_capacity_gb));
+        }
+
+        return max(1, min($product->stock, $slotLimit, $capacityLimit));
+    }
+
+    public function updateQuantity(string $slug, int $quantity): bool
+    {
+        if (! in_array($slug, ['memoria-ram', 'almacenamiento'], true)) {
+            return false;
+        }
+
+        $product = $this->selected()->get($slug);
+
+        if (! $product || $quantity < 1 || $quantity > $this->maxQuantity($slug, $product)) {
+            return false;
+        }
+
+        $quantities = $this->quantities();
+        $quantities[$slug] = $quantity;
+        session([self::QUANTITIES_KEY => $quantities]);
+
+        return true;
     }
 
     public function options(string $slug, array $filters = []): Collection
@@ -106,6 +158,13 @@ class PcBuilder
         $config[$slug] = $product->id;
         session([self::SESSION_KEY => $config]);
 
+        $quantities = $this->quantities();
+        foreach ($stepSlugs->slice($position + 1) as $laterSlug) {
+            unset($quantities[$laterSlug]);
+        }
+        $quantities[$slug] = 1;
+        session([self::QUANTITIES_KEY => $quantities]);
+
         return true;
     }
 
@@ -124,11 +183,17 @@ class PcBuilder
         }
 
         session([self::SESSION_KEY => $config]);
+
+        $quantities = $this->quantities();
+        foreach ($stepSlugs->slice($position) as $affectedSlug) {
+            unset($quantities[$affectedSlug]);
+        }
+        session([self::QUANTITIES_KEY => $quantities]);
     }
 
     public function clear(): void
     {
-        session()->forget(self::SESSION_KEY);
+        session()->forget([self::SESSION_KEY, self::QUANTITIES_KEY]);
     }
 
     public function skipIncludedCooler(): bool
@@ -143,6 +208,10 @@ class PcBuilder
         $config['refrigeracion'] = 0;
         unset($config['monitor']);
         session([self::SESSION_KEY => $config]);
+
+        $quantities = $this->quantities();
+        unset($quantities['refrigeracion'], $quantities['monitor']);
+        session([self::QUANTITIES_KEY => $quantities]);
 
         return true;
     }
@@ -174,6 +243,8 @@ class PcBuilder
 
     public function total(): float
     {
-        return (float) $this->selected()->sum(fn (Product $product) => (float) $product->precio);
+        return (float) $this->selected()->sum(
+            fn (Product $product) => (float) $product->precio * $this->quantity($product->category->slug),
+        );
     }
 }

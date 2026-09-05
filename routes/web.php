@@ -25,6 +25,7 @@ Route::delete('/arma-tu-pc/seleccion/{step}', [PcBuilderController::class, 'remo
 Route::delete('/arma-tu-pc', [PcBuilderController::class, 'clear'])->name('pc-builder.clear');
 Route::post('/arma-tu-pc/carrito', [PcBuilderController::class, 'addToCart'])->name('pc-builder.cart');
 Route::post('/arma-tu-pc/refrigeracion-incluida', [PcBuilderController::class, 'skipCooling'])->name('pc-builder.cooling.skip');
+Route::patch('/arma-tu-pc/cantidad/{step}', [PcBuilderController::class, 'updateQuantity'])->name('pc-builder.quantity');
 Route::get('/garantias', [WarrantyController::class, 'show'])->name('warranty.show');
 Route::get('/garantias/documento', [WarrantyController::class, 'document'])->name('warranty.document');
 Route::get('/carrito', [CartController::class, 'index'])->name('cart.index');

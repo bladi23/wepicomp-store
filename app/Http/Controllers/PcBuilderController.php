@@ -19,16 +19,24 @@ class PcBuilderController extends Controller
         $maximumStep = $firstIncomplete === false ? count($steps) : $firstIncomplete + 1;
         $currentNumber = min(max((int) $request->integer('paso', 1), 1), $maximumStep);
         $currentStep = $steps[$currentNumber - 1];
+        $options = $builder->options($currentStep['slug'], $request->only(['buscar', 'tipo']));
 
         return view('pc-builder.index', [
             'steps' => $steps,
             'selected' => $selected,
             'currentStep' => $currentStep,
             'currentNumber' => $currentNumber,
-            'options' => $builder->options($currentStep['slug'], $request->only(['buscar', 'tipo'])),
+            'options' => $options,
+            'quantityLimits' => $options->mapWithKeys(fn (Product $product) => [
+                $product->id => $builder->maxQuantity($currentStep['slug'], $product),
+            ]),
+            'selectedQuantityLimit' => $selected->get($currentStep['slug'])
+                ? $builder->maxQuantity($currentStep['slug'], $selected->get($currentStep['slug']))
+                : 1,
             'total' => $builder->total(),
             'complete' => $builder->isComplete(),
             'usesIncludedCooler' => $builder->usesIncludedCooler(),
+            'quantities' => $builder->quantities(),
         ]);
     }
 
@@ -71,20 +79,31 @@ class PcBuilderController extends Controller
             ->with('status', 'Se utilizará el cooler incluido con el procesador.');
     }
 
+    public function updateQuantity(string $step, Request $request, PcBuilder $builder): RedirectResponse
+    {
+        $validated = $request->validate(['quantity' => ['required', 'integer', 'min:1']]);
+
+        if (! $builder->updateQuantity($step, $validated['quantity'])) {
+            return back()->withErrors(['builder' => 'La cantidad supera los slots, la capacidad o el máximo permitido.']);
+        }
+
+        return back()->with('status', 'Cantidad actualizada correctamente.');
+    }
+
     public function addToCart(PcBuilder $builder, Cart $cart): RedirectResponse
     {
         if (! $builder->isComplete()) {
             return back()->withErrors(['builder' => 'Completa los componentes obligatorios antes de continuar.']);
         }
 
-        foreach ($builder->selected() as $product) {
-            if ($product->stock < 1) {
+        foreach ($builder->selected() as $slug => $product) {
+            if ($product->stock < $builder->quantity($slug)) {
                 return back()->withErrors(['builder' => "{$product->nombre} ya no tiene stock disponible."]);
             }
         }
 
-        foreach ($builder->selected() as $product) {
-            $cart->put($product, max(1, $cart->quantity($product)));
+        foreach ($builder->selected() as $slug => $product) {
+            $cart->put($product, max($builder->quantity($slug), $cart->quantity($product)));
         }
 
         session(['cart_pc_build' => true]);

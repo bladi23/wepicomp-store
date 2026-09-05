@@ -8,6 +8,9 @@
     <flux:input name="stock" label="Stock" type="number" min="0" step="1" :value="old('stock', $product->stock ?? 0)" required />
     <flux:input name="socket" label="Socket (opcional)" :value="old('socket', $product->socket)" placeholder="AM5" />
     <flux:input name="tipo_ram" label="Tipo de RAM (opcional)" :value="old('tipo_ram', $product->tipo_ram)" placeholder="DDR5" />
+    <flux:select name="ram_slots" label="Slots de RAM (placas madre)"><option value="">No aplica</option>@foreach([2, 4, 8] as $slots)<option value="{{ $slots }}" @selected((string) old('ram_slots', $product->ram_slots) === (string) $slots)>{{ $slots }} slots</option>@endforeach</flux:select>
+    <flux:input name="ram_max_capacity_gb" label="RAM máxima en GB (placas madre)" type="number" min="1" :value="old('ram_max_capacity_gb', $product->ram_max_capacity_gb)" placeholder="128" />
+    <flux:input name="ram_module_capacity_gb" label="Capacidad del módulo en GB (memorias)" type="number" min="1" :value="old('ram_module_capacity_gb', $product->ram_module_capacity_gb)" placeholder="16" />
     <flux:input name="formato" label="Formato (opcional)" :value="old('formato', $product->formato)" placeholder="ATX" />
     <flux:input name="potencia_w" label="Potencia en watts (fuentes)" type="number" min="0" :value="old('potencia_w', $product->potencia_w)" placeholder="750" />
     <flux:input name="potencia_recomendada_w" label="Fuente recomendada en watts (gráficas)" type="number" min="0" :value="old('potencia_recomendada_w', $product->potencia_recomendada_w)" placeholder="650" />

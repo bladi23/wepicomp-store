@@ -71,13 +71,17 @@ class PcBuilderTest extends TestCase
             'refrigeracion' => $this->product('refrigeracion', ['sku' => 'COOL-1', 'socket' => 'AM5,LGA1700']),
         ]);
 
-        $this->withSession(['pc_builder' => $products->map->id->all()])
+        $this->withSession([
+            'pc_builder' => $products->map->id->all(),
+            'pc_builder_quantities' => ['memoria-ram' => 2, 'almacenamiento' => 2],
+        ])
             ->post(route('pc-builder.cart'))
             ->assertRedirect(route('cart.index'))
-            ->assertSessionMissing('pc_builder');
+            ->assertSessionMissing('pc_builder')
+            ->assertSessionMissing('pc_builder_quantities');
 
-        foreach ($products as $product) {
-            $this->assertSame(1, session('cart.'.$product->id));
+        foreach ($products as $slug => $product) {
+            $this->assertSame(in_array($slug, ['memoria-ram', 'almacenamiento'], true) ? 2 : 1, session('cart.'.$product->id));
         }
     }
 
@@ -112,6 +116,59 @@ class PcBuilderTest extends TestCase
 
         $this->withSession(['pc_builder' => ['procesador' => $cpu->id]])
             ->post(route('pc-builder.cooling.skip'))
+            ->assertSessionHasErrors('builder');
+    }
+
+    public function test_memory_quantity_respects_motherboard_slots_and_capacity(): void
+    {
+        $board = $this->product('placa-madre', [
+            'sku' => 'MB-2-SLOTS',
+            'ram_slots' => 2,
+            'ram_max_capacity_gb' => 32,
+        ]);
+        $memory = $this->product('memoria-ram', [
+            'sku' => 'RAM-16',
+            'ram_module_capacity_gb' => 16,
+        ]);
+
+        $session = ['pc_builder' => ['placa-madre' => $board->id, 'memoria-ram' => $memory->id]];
+        $this->withSession($session)
+            ->patch(route('pc-builder.quantity', 'memoria-ram'), ['quantity' => 2])
+            ->assertSessionHas('pc_builder_quantities.memoria-ram', 2);
+
+        $this->withSession($session)
+            ->patch(route('pc-builder.quantity', 'memoria-ram'), ['quantity' => 3])
+            ->assertSessionHasErrors('builder');
+    }
+
+    public function test_memory_capacity_can_limit_quantity_before_slots_are_full(): void
+    {
+        $board = $this->product('placa-madre', [
+            'sku' => 'MB-4-SLOTS',
+            'ram_slots' => 4,
+            'ram_max_capacity_gb' => 32,
+        ]);
+        $memory = $this->product('memoria-ram', [
+            'sku' => 'RAM-16-CAP',
+            'ram_module_capacity_gb' => 16,
+        ]);
+
+        $this->withSession(['pc_builder' => ['placa-madre' => $board->id, 'memoria-ram' => $memory->id]])
+            ->patch(route('pc-builder.quantity', 'memoria-ram'), ['quantity' => 3])
+            ->assertSessionHasErrors('builder');
+    }
+
+    public function test_storage_quantity_has_a_maximum_of_two(): void
+    {
+        $storage = $this->product('almacenamiento', ['sku' => 'SSD-QTY', 'stock' => 5]);
+        $session = ['pc_builder' => ['almacenamiento' => $storage->id]];
+
+        $this->withSession($session)
+            ->patch(route('pc-builder.quantity', 'almacenamiento'), ['quantity' => 2])
+            ->assertSessionHas('pc_builder_quantities.almacenamiento', 2);
+
+        $this->withSession($session)
+            ->patch(route('pc-builder.quantity', 'almacenamiento'), ['quantity' => 3])
             ->assertSessionHasErrors('builder');
     }
 

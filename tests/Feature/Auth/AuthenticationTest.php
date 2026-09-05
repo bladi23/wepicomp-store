@@ -48,6 +48,23 @@ class AuthenticationTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_login_from_cart_remembers_checkout_destination(): void
+    {
+        $this->get(route('login', ['checkout' => 1]))
+            ->assertOk()
+            ->assertSessionHas('checkout_after_auth', true);
+    }
+
+    public function test_customer_is_returned_to_checkout_after_authentication(): void
+    {
+        $customer = User::factory()->create(['role' => User::ROLE_CUSTOMER]);
+
+        $this->actingAs($customer)
+            ->withSession(['checkout_after_auth' => true, 'cart' => [99 => 1]])
+            ->get(route('dashboard'))
+            ->assertRedirect(route('checkout.create'));
+    }
+
     public function test_users_with_two_factor_enabled_are_redirected_to_two_factor_challenge(): void
     {
         $this->skipUnlessFortifyHas(Features::twoFactorAuthentication());

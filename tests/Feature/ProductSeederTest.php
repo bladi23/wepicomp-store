@@ -31,6 +31,13 @@ class ProductSeederTest extends TestCase
         $whitePowerSupply = Product::query()->where('sku', 'GP-UD850GM PG5 ICE')->firstOrFail();
         $this->assertSame('images/products/gigabyte-ud850gm-pg5-ice.png', $whitePowerSupply->imagen_url);
         $this->assertSame(38, Product::query()->whereNotNull('imagen_url')->count());
+
+        $motherboard = Product::query()->where('sku', 'PRIME B550M-A AC')->firstOrFail();
+        $this->assertSame(4, $motherboard->ram_slots);
+        $this->assertSame(128, $motherboard->ram_max_capacity_gb);
+
+        $memory = Product::query()->where('sku', 'AD4U320016G22-SGN')->firstOrFail();
+        $this->assertSame(16, $memory->ram_module_capacity_gb);
     }
 
     public function test_inventory_seeder_is_idempotent(): void

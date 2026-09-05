@@ -15,7 +15,7 @@
                 <section class="space-y-4">@foreach ($items as $item)
                     <article class="flex flex-col gap-4 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 sm:flex-row sm:items-center">
                         <div class="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-900 text-2xl text-white">◈</div>
-                        <div class="min-w-0 flex-1"><p class="font-mono text-xs text-zinc-400">{{ $item->sku }}</p><h2 class="font-semibold">{{ $item->nombre }}</h2><p class="mt-1 text-sm text-zinc-500">Efectivo ${{ number_format((float) $item->precio, 2) }} · Tarjeta ${{ number_format($item->cardPrice(), 2) }} · Stock {{ $item->stock }}</p></div>
+                        <div class="min-w-0 flex-1"><p class="font-mono text-xs text-zinc-400">{{ $item->sku }}</p><h2 class="font-semibold">{{ $item->nombre }}</h2><p class="mt-1 text-sm text-zinc-500">Efectivo ${{ number_format((float) $item->precio, 2) }} · Tarjeta ${{ number_format($item->cardPrice(), 2) }} · Stock {{ $item->stock }}</p><p class="text-xs text-zinc-400">Tarjeta con impuestos e intereses incluidos.</p></div>
                         <form method="POST" action="{{ route('cart.update', $item) }}" class="flex items-end gap-2">@csrf @method('PATCH')<label class="text-xs text-zinc-500">Cantidad<input name="quantity" type="number" min="1" max="{{ $item->stock }}" value="{{ $item->cart_quantity }}" class="mt-1 block w-20 rounded-lg border border-zinc-300 bg-white px-3 py-2 dark:border-zinc-700 dark:bg-zinc-800"></label><button class="rounded-lg bg-zinc-100 px-3 py-2 text-sm font-medium dark:bg-zinc-800">Actualizar</button></form>
                         <div class="text-right"><p class="font-semibold">${{ number_format($item->cart_line_total, 2) }}</p><form method="POST" action="{{ route('cart.destroy', $item) }}" class="mt-2">@csrf @method('DELETE')<button class="text-xs font-medium text-red-600">Retirar</button></form></div>
                     </article>
@@ -24,7 +24,7 @@
                     @auth
                         @if (auth()->user()->isCustomer())<a href="{{ route('checkout.create') }}" class="mt-6 block rounded-xl bg-blue-600 px-4 py-3 text-center text-sm font-semibold text-white">Confirmar pedido</a>@else<div class="mt-6 rounded-xl bg-amber-50 p-3 text-sm text-amber-800">El checkout está disponible para cuentas de cliente.</div>@endif
                     @else
-                        <a href="{{ route('login') }}" class="mt-6 block rounded-xl bg-blue-600 px-4 py-3 text-center text-sm font-semibold text-white">Ingresar para continuar</a><p class="mt-3 text-center text-xs text-zinc-500">¿No tienes cuenta? <a href="{{ route('register') }}" class="text-blue-600">Regístrate</a></p>
+                        <a href="{{ route('login', ['checkout' => 1]) }}" class="mt-6 block rounded-xl bg-blue-600 px-4 py-3 text-center text-sm font-semibold text-white">Ingresar y continuar el pedido</a><p class="mt-3 text-center text-xs text-zinc-500">¿No tienes cuenta? <a href="{{ route('register', ['checkout' => 1]) }}" class="text-blue-600">Regístrate para continuar</a></p>
                     @endauth
                     <p class="mt-4 text-xs leading-relaxed text-zinc-500">Esta entrega registra un pedido local. No procesa tarjetas ni emite facturas tributarias.</p>
                 </aside>

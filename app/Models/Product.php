@@ -10,7 +10,8 @@ class Product extends Model
 {
     protected $fillable = [
         'category_id', 'sku', 'nombre', 'descripcion', 'precio', 'stock',
-        'categoria', 'socket', 'tipo_ram', 'formato', 'potencia_w',
+        'categoria', 'socket', 'tipo_ram', 'ram_slots', 'ram_max_capacity_gb',
+        'ram_module_capacity_gb', 'formato', 'potencia_w',
         'potencia_recomendada_w', 'incluye_cooler', 'cooler_incluido',
         'tipo_refrigeracion', 'tamano_radiador_mm', 'imagen_url', 'imagen_path', 'activo',
     ];
@@ -22,6 +23,9 @@ class Product extends Model
             'stock' => 'integer',
             'potencia_w' => 'integer',
             'potencia_recomendada_w' => 'integer',
+            'ram_slots' => 'integer',
+            'ram_max_capacity_gb' => 'integer',
+            'ram_module_capacity_gb' => 'integer',
             'incluye_cooler' => 'boolean',
             'tamano_radiador_mm' => 'integer',
             'activo' => 'boolean',

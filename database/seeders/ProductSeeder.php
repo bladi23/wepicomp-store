@@ -36,6 +36,9 @@ class ProductSeeder extends Seeder
                         'descripcion' => $product['description'],
                         'socket' => null,
                         'tipo_ram' => null,
+                        'ram_slots' => null,
+                        'ram_max_capacity_gb' => null,
+                        'ram_module_capacity_gb' => null,
                         'formato' => null,
                         'potencia_w' => null,
                         'potencia_recomendada_w' => null,
@@ -69,17 +72,17 @@ class ProductSeeder extends Seeder
             'placa-madre' => [
                 'name' => 'Placa Madre', 'description' => 'Placas madre clasificadas por socket y tipo de memoria.',
                 'products' => [
-                    ['sku' => 'PRIME B550M-A AC', 'nombre' => 'ASUS Prime B550M-A AC WiFi', 'description' => 'WiFi 5, cuatro ranuras DDR4 y socket AMD AM4.', 'precio' => 147, 'stock' => 9, 'socket' => 'AM4', 'tipo_ram' => 'DDR4', 'formato' => 'Micro-ATX'],
-                    ['sku' => 'PRO B550M-P WIFI6E', 'nombre' => 'MSI Pro B550M-P WiFi 6E', 'description' => 'WiFi 6E, cuatro ranuras DDR4 y socket AMD AM4.', 'precio' => 153, 'stock' => 5, 'socket' => 'AM4', 'tipo_ram' => 'DDR4', 'formato' => 'Micro-ATX'],
-                    ['sku' => 'TUF GAMING A620M-PLUS WIFI', 'nombre' => 'ASUS TUF Gaming A620M-Plus WiFi', 'description' => 'WiFi 6, cuatro ranuras DDR5 y socket AMD AM5.', 'precio' => 175, 'stock' => 4, 'socket' => 'AM5', 'tipo_ram' => 'DDR5', 'formato' => 'Micro-ATX'],
+                    ['sku' => 'PRIME B550M-A AC', 'nombre' => 'ASUS Prime B550M-A AC WiFi', 'description' => 'WiFi 5, cuatro ranuras DDR4 y socket AMD AM4.', 'precio' => 147, 'stock' => 9, 'socket' => 'AM4', 'tipo_ram' => 'DDR4', 'ram_slots' => 4, 'ram_max_capacity_gb' => 128, 'formato' => 'Micro-ATX'],
+                    ['sku' => 'PRO B550M-P WIFI6E', 'nombre' => 'MSI Pro B550M-P WiFi 6E', 'description' => 'WiFi 6E, cuatro ranuras DDR4 y socket AMD AM4.', 'precio' => 153, 'stock' => 5, 'socket' => 'AM4', 'tipo_ram' => 'DDR4', 'ram_slots' => 4, 'ram_max_capacity_gb' => 128, 'formato' => 'Micro-ATX'],
+                    ['sku' => 'TUF GAMING A620M-PLUS WIFI', 'nombre' => 'ASUS TUF Gaming A620M-Plus WiFi', 'description' => 'WiFi 6, cuatro ranuras DDR5 y socket AMD AM5.', 'precio' => 175, 'stock' => 4, 'socket' => 'AM5', 'tipo_ram' => 'DDR5', 'ram_slots' => 4, 'ram_max_capacity_gb' => 128, 'formato' => 'Micro-ATX'],
                 ],
             ],
             'memoria-ram' => [
                 'name' => 'Memoria RAM', 'description' => 'Memoria DIMM para equipos de escritorio.',
                 'products' => [
-                    ['sku' => 'AD4U320016G22-SGN', 'nombre' => 'ADATA DDR4 16GB 3200MHz CL22', 'description' => 'Módulo DIMM DDR4 de 16GB para escritorio.', 'precio' => 188, 'stock' => 8, 'tipo_ram' => 'DDR4'],
-                    ['sku' => 'KF432C16BB/8', 'nombre' => 'Kingston Fury Beast DDR4 8GB 3200MHz', 'description' => 'Módulo DIMM DDR4 de 8GB para escritorio.', 'precio' => 123, 'stock' => 3, 'tipo_ram' => 'DDR4'],
-                    ['sku' => 'AX5U5600C4616G-SLABRBK', 'nombre' => 'ADATA XPG Lancer Blade RGB DDR5 16GB 5600MHz', 'description' => 'Módulo DIMM DDR5 de 16GB, CL46, color negro.', 'precio' => 334, 'stock' => 10, 'tipo_ram' => 'DDR5'],
+                    ['sku' => 'AD4U320016G22-SGN', 'nombre' => 'ADATA DDR4 16GB 3200MHz CL22', 'description' => 'Módulo DIMM DDR4 de 16GB para escritorio.', 'precio' => 188, 'stock' => 8, 'tipo_ram' => 'DDR4', 'ram_module_capacity_gb' => 16],
+                    ['sku' => 'KF432C16BB/8', 'nombre' => 'Kingston Fury Beast DDR4 8GB 3200MHz', 'description' => 'Módulo DIMM DDR4 de 8GB para escritorio.', 'precio' => 123, 'stock' => 3, 'tipo_ram' => 'DDR4', 'ram_module_capacity_gb' => 8],
+                    ['sku' => 'AX5U5600C4616G-SLABRBK', 'nombre' => 'ADATA XPG Lancer Blade RGB DDR5 16GB 5600MHz', 'description' => 'Módulo DIMM DDR5 de 16GB, CL46, color negro.', 'precio' => 334, 'stock' => 10, 'tipo_ram' => 'DDR5', 'ram_module_capacity_gb' => 16],
                 ],
             ],
             'almacenamiento' => [

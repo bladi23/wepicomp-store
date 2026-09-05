@@ -45,9 +45,9 @@
                     <h2 class="text-lg font-semibold">3. Forma de pago</h2>
                     <div class="mt-5 grid gap-3">
                         @foreach(['cash' => 'Efectivo', 'bank_transfer' => 'Depósito o transferencia', 'card_demo' => 'Tarjeta (simulación académica)'] as $value => $label)
-                            <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-zinc-200 p-4 hover:border-blue-400 dark:border-zinc-700"><input type="radio" name="payment_method" value="{{ $value }}" class="mt-1" @checked(old('payment_method', 'bank_transfer') === $value)><span><strong>{{ $label }}</strong><small class="mt-1 block text-zinc-500">{{ $value === 'card_demo' ? 'Aplica el precio normal: efectivo +17%.' : ($value === 'cash' ? 'Pago coordinado directamente con WepiComp.' : 'Requiere cargar el comprobante para revisión.') }}</small></span></label>
+                            <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-zinc-200 p-4 hover:border-blue-400 dark:border-zinc-700"><input type="radio" name="payment_method" value="{{ $value }}" class="mt-1" @checked(old('payment_method', 'bank_transfer') === $value)><span><strong>{{ $label }}</strong><small class="mt-1 block text-zinc-500">{{ $value === 'card_demo' ? 'El precio mostrado incluye impuestos e intereses.' : ($value === 'cash' ? 'Pago coordinado directamente con WepiComp.' : 'Requiere cargar el comprobante para revisión.') }}</small></span></label>
                         @endforeach
-                        <div class="rounded-xl border border-dashed border-zinc-300 p-4 text-sm text-zinc-500"><strong>PayPal Sandbox (+17%)</strong><br>Se habilitará al configurar las credenciales de prueba y la captura segura desde Laravel.</div>
+                        <div class="rounded-xl border border-dashed border-zinc-300 p-4 text-sm text-zinc-500"><strong>PayPal Sandbox</strong><br>El precio incluirá impuestos e intereses. Se habilitará al configurar la captura segura desde Laravel.</div>
                     </div>
 
                     <div id="bank-details" class="mt-5 rounded-xl border border-blue-200 bg-blue-50 p-5 text-sm text-blue-950">
@@ -71,7 +71,7 @@
             <aside class="h-fit rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-700 dark:bg-zinc-900 lg:sticky lg:top-5">
                 <h2 class="font-semibold">Resumen del pedido</h2>
                 <div class="mt-4 space-y-3">@foreach ($items as $item)<div class="flex justify-between gap-4 text-sm"><span class="text-zinc-600 dark:text-zinc-300">{{ $item->cart_quantity }} × {{ $item->nombre }}</span><span class="font-medium">${{ number_format($item->cart_line_total, 2) }}</span></div>@endforeach</div>
-                <dl class="mt-5 space-y-2 border-t border-zinc-200 pt-5 text-sm"><div class="flex justify-between"><dt>Productos en efectivo</dt><dd>${{ number_format($subtotal, 2) }}</dd></div><div class="flex justify-between"><dt>Recargo tarjeta/PayPal (17%)</dt><dd>${{ number_format($subtotal * 0.17, 2) }}</dd></div><div class="flex justify-between"><dt>Envío Tramaco{{ $shippingWithMonitor ? ' con monitor' : '' }}</dt><dd>${{ number_format($shippingStandard, 2) }}</dd></div></dl>
+                <dl class="mt-5 space-y-2 border-t border-zinc-200 pt-5 text-sm"><div class="flex justify-between"><dt>Productos en efectivo</dt><dd>${{ number_format($subtotal, 2) }}</dd></div><div class="flex justify-between"><dt>Impuestos e intereses</dt><dd>${{ number_format($subtotal * 0.17, 2) }}</dd></div><div class="flex justify-between"><dt>Envío Tramaco{{ $shippingWithMonitor ? ' con monitor' : '' }}</dt><dd>${{ number_format($shippingStandard, 2) }}</dd></div></dl>
                 <div class="mt-5 rounded-xl bg-zinc-50 p-4 dark:bg-zinc-800"><p class="text-sm text-zinc-500">Total efectivo/transferencia</p><p class="text-2xl font-bold text-blue-600">${{ number_format($subtotal + $shippingStandard, 2) }}</p><p class="mt-3 text-sm text-zinc-500">Total tarjeta/PayPal</p><p class="text-xl font-semibold">${{ number_format($subtotal * 1.17 + $shippingStandard, 2) }}</p></div>
             </aside>
         </div>
