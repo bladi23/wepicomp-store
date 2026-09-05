@@ -42,8 +42,10 @@ Aplicación web de comercio electrónico para consultar componentes tecnológico
 
 ## Instalación local
 
+La guía detallada para los integrantes del equipo está en [docs/INSTALACION_EQUIPO.md](docs/INSTALACION_EQUIPO.md). Para descargar directamente la rama que contiene el proyecto completo:
+
 ```bash
-git clone https://github.com/bladi23/wepicomp-store.git
+git clone --branch develop --single-branch https://github.com/bladi23/wepicomp-store.git
 cd wepicomp-store
 composer install
 ```
@@ -58,6 +60,12 @@ php artisan migrate --seed
 php artisan storage:link
 npm install
 npm run build
+```
+
+Como alternativa, después de instalar Composer y Node.js, se puede ejecutar la preparación automática:
+
+```bash
+composer run setup
 ```
 
 Para iniciar todos los servicios de desarrollo:
