@@ -123,7 +123,7 @@ El documento se guarda en el disco público con un nombre estable y reemplaza la
 
 ## Imágenes de productos
 
-Consulta los criterios y el procedimiento de entrega en [docs/GUIA_IMAGENES_PRODUCTOS.md](docs/GUIA_IMAGENES_PRODUCTOS.md).
+Consulta los criterios y el procedimiento de entrega en [docs/GUIA_IMAGENES_PRODUCTOS.md](docs/GUIA_IMAGENES_PRODUCTOS.md). La lista exacta de los 38 productos seleccionados está en [docs/LISTA_IMAGENES_PRODUCTOS.md](docs/LISTA_IMAGENES_PRODUCTOS.md).
 
 ## Calidad y pruebas
 
