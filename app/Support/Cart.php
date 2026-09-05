@@ -50,7 +50,7 @@ class Cart
 
     public function clear(): void
     {
-        session()->forget(self::SESSION_KEY);
+        session()->forget([self::SESSION_KEY, 'cart_pc_build']);
     }
 
     public function count(): int
@@ -61,5 +61,24 @@ class Cart
     public function subtotal(): float
     {
         return $this->items()->sum('cart_line_total');
+    }
+
+    public function hasMonitor(): bool
+    {
+        return $this->items()->contains(fn (Product $product) => $product->category?->slug === 'monitor');
+    }
+
+    public function shippingCost(?string $promotionCode = null): float
+    {
+        $promotionCode = strtoupper(trim((string) $promotionCode));
+        $freeCodes = collect(config('company.shipping.free_codes', []))->map(fn ($code) => strtoupper($code));
+
+        if (config('company.shipping.free_globally') || $freeCodes->contains($promotionCode)) {
+            return 0;
+        }
+
+        return $this->hasMonitor()
+            ? (float) config('company.shipping.with_monitor', 20)
+            : (float) config('company.shipping.standard', 15);
     }
 }

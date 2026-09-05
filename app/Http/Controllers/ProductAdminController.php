@@ -83,6 +83,7 @@ class ProductAdminController extends Controller
     {
         unset($validated['imagen'], $validated['remove_image']);
         $validated['activo'] = (bool) ($validated['activo'] ?? false);
+        $validated['incluye_cooler'] = (bool) ($validated['incluye_cooler'] ?? false);
         $validated['categoria'] = Category::findOrFail($validated['category_id'])->slug;
 
         return $validated;

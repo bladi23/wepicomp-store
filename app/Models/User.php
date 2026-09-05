@@ -65,6 +65,11 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         return $this->hasMany(Order::class);
     }
 
+    public function orderMessages(): HasMany
+    {
+        return $this->hasMany(OrderMessage::class, 'sender_id');
+    }
+
     public function isAdmin(): bool
     {
         return $this->role === self::ROLE_ADMIN;

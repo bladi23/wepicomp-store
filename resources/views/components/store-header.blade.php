@@ -1,4 +1,5 @@
 <header class="border-b border-zinc-200 bg-white/95 backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/95">
+    @if(config('company.shipping.free_globally'))<div class="bg-emerald-600 px-4 py-2 text-center text-sm font-semibold text-white">Envíos gratis por tiempo limitado con Tramaco Express</div>@endif
     <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-4 lg:flex-row">
         <a href="{{ route('home') }}" aria-label="Inicio de WEPI COMP"><x-brand-logo class="h-10 w-40" /></a>
         <nav class="flex flex-wrap items-center justify-center gap-2 text-sm lg:justify-end" aria-label="Navegación principal">

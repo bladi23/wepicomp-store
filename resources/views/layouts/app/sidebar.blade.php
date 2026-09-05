@@ -44,7 +44,8 @@
                     <flux:sidebar.group heading="Compras" class="grid">
                         <flux:sidebar.item icon="shopping-bag" :href="route('catalogo')">Catálogo</flux:sidebar.item>
                         <flux:sidebar.item icon="shopping-cart" :href="route('cart.index')">Carrito</flux:sidebar.item>
-                        <flux:sidebar.item icon="clipboard-document-list" :href="route('customer.orders.index')" :current="request()->routeIs('customer.orders.*')" wire:navigate>Mis pedidos</flux:sidebar.item>
+                        @php($unreadOrderMessages = App\Models\OrderMessage::query()->whereHas('order', fn ($query) => $query->where('user_id', auth()->id()))->whereNull('customer_read_at')->count())
+                        <flux:sidebar.item icon="clipboard-document-list" :href="route('customer.orders.index')" :current="request()->routeIs('customer.orders.*')" wire:navigate>Mis pedidos y avisos @if($unreadOrderMessages)<span class="ml-auto rounded-full bg-red-600 px-2 py-0.5 text-xs text-white">{{ $unreadOrderMessages }}</span>@endif</flux:sidebar.item>
                     </flux:sidebar.group>
                 @endif
             </flux:sidebar.nav>

@@ -39,6 +39,10 @@ class ProductSeeder extends Seeder
                         'formato' => null,
                         'potencia_w' => null,
                         'potencia_recomendada_w' => null,
+                        'incluye_cooler' => false,
+                        'cooler_incluido' => null,
+                        'tipo_refrigeracion' => null,
+                        'tamano_radiador_mm' => null,
                         'activo' => true,
                     ], $productData),
                 );
@@ -57,8 +61,8 @@ class ProductSeeder extends Seeder
             'procesador' => [
                 'name' => 'Procesador', 'description' => 'Procesadores para equipos de escritorio.',
                 'products' => [
-                    ['sku' => 'AMD/5-5600GT', 'nombre' => 'AMD Ryzen 5 5600GT con gráficos integrados', 'description' => 'Procesador para socket AM4 con gráficos integrados.', 'precio' => 234, 'stock' => 9, 'socket' => 'AM4', 'tipo_ram' => 'DDR4'],
-                    ['sku' => 'AMD/5-8600G', 'nombre' => 'AMD Ryzen 5 8600G con gráficos integrados', 'description' => 'Procesador para socket AM5 con gráficos integrados.', 'precio' => 258, 'stock' => 6, 'socket' => 'AM5', 'tipo_ram' => 'DDR5'],
+                    ['sku' => 'AMD/5-5600GT', 'nombre' => 'AMD Ryzen 5 5600GT con gráficos integrados', 'description' => 'Procesador para socket AM4 con gráficos integrados. Incluye cooler AMD Wraith Stealth.', 'precio' => 234, 'stock' => 9, 'socket' => 'AM4', 'tipo_ram' => 'DDR4', 'incluye_cooler' => true, 'cooler_incluido' => 'AMD Wraith Stealth'],
+                    ['sku' => 'AMD/5-8600G', 'nombre' => 'AMD Ryzen 5 8600G con gráficos integrados', 'description' => 'Procesador para socket AM5 con gráficos integrados. Incluye cooler AMD Wraith Stealth.', 'precio' => 258, 'stock' => 6, 'socket' => 'AM5', 'tipo_ram' => 'DDR5', 'incluye_cooler' => true, 'cooler_incluido' => 'AMD Wraith Stealth'],
                     ['sku' => 'AMD/9-7900X', 'nombre' => 'AMD Ryzen 9 7900X', 'description' => 'Procesador para socket AM5 con gráficos integrados. No incluye cooler.', 'precio' => 509, 'stock' => 3, 'socket' => 'AM5', 'tipo_ram' => 'DDR5'],
                 ],
             ],
@@ -111,8 +115,8 @@ class ProductSeeder extends Seeder
             'refrigeracion' => [
                 'name' => 'Refrigeración', 'description' => 'Soluciones de refrigeración para procesadores.',
                 'products' => [
-                    ['sku' => 'R-LE720-BKAMMN-G-1', 'nombre' => 'DeepCool LE720 360mm ARGB', 'description' => 'Refrigeración líquida negra compatible con AMD AM4 y AM5.', 'precio' => 88, 'stock' => 6, 'socket' => 'AM4,AM5'],
-                    ['sku' => 'SKELETON 360 ARGB', 'nombre' => 'Antec Skeleton 360 ARGB', 'description' => 'Refrigeración líquida negra compatible con AMD AM4 y AM5.', 'precio' => 100, 'stock' => 4, 'socket' => 'AM4,AM5'],
+                    ['sku' => 'R-LE720-BKAMMN-G-1', 'nombre' => 'DeepCool LE720 360mm ARGB', 'description' => 'Refrigeración líquida negra compatible con AMD AM4 y AM5.', 'precio' => 88, 'stock' => 6, 'socket' => 'AM4,AM5', 'tipo_refrigeracion' => 'liquida', 'tamano_radiador_mm' => 360],
+                    ['sku' => 'SKELETON 360 ARGB', 'nombre' => 'Antec Skeleton 360 ARGB', 'description' => 'Refrigeración líquida negra compatible con AMD AM4 y AM5.', 'precio' => 100, 'stock' => 4, 'socket' => 'AM4,AM5', 'tipo_refrigeracion' => 'liquida', 'tamano_radiador_mm' => 360],
                 ],
             ],
             'monitor' => [

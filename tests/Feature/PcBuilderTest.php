@@ -91,6 +91,30 @@ class PcBuilderTest extends TestCase
             ->assertSessionMissing('cart');
     }
 
+    public function test_cpu_with_factory_cooler_can_skip_separate_cooling(): void
+    {
+        $cpu = $this->product('procesador', [
+            'sku' => 'CPU-COOLER',
+            'socket' => 'AM5',
+            'incluye_cooler' => true,
+            'cooler_incluido' => 'Cooler de fábrica',
+        ]);
+
+        $this->withSession(['pc_builder' => ['procesador' => $cpu->id]])
+            ->post(route('pc-builder.cooling.skip'))
+            ->assertRedirect(route('pc-builder.index', ['paso' => 9]))
+            ->assertSessionHas('pc_builder.refrigeracion', 0);
+    }
+
+    public function test_cpu_without_factory_cooler_cannot_skip_cooling(): void
+    {
+        $cpu = $this->product('procesador', ['sku' => 'CPU-NO-COOLER', 'incluye_cooler' => false]);
+
+        $this->withSession(['pc_builder' => ['procesador' => $cpu->id]])
+            ->post(route('pc-builder.cooling.skip'))
+            ->assertSessionHasErrors('builder');
+    }
+
     private function product(string $categorySlug, array $attributes = []): Product
     {
         $category = Category::firstOrCreate(

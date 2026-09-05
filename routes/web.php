@@ -7,6 +7,7 @@ use App\Http\Controllers\CustomerOrderController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\OrderAdminController;
+use App\Http\Controllers\OrderMessageController;
 use App\Http\Controllers\PcBuilderController;
 use App\Http\Controllers\ProductAdminController;
 use App\Http\Controllers\ProductController;
@@ -23,6 +24,7 @@ Route::post('/arma-tu-pc/seleccionar/{product}', [PcBuilderController::class, 's
 Route::delete('/arma-tu-pc/seleccion/{step}', [PcBuilderController::class, 'remove'])->name('pc-builder.remove');
 Route::delete('/arma-tu-pc', [PcBuilderController::class, 'clear'])->name('pc-builder.clear');
 Route::post('/arma-tu-pc/carrito', [PcBuilderController::class, 'addToCart'])->name('pc-builder.cart');
+Route::post('/arma-tu-pc/refrigeracion-incluida', [PcBuilderController::class, 'skipCooling'])->name('pc-builder.cooling.skip');
 Route::get('/garantias', [WarrantyController::class, 'show'])->name('warranty.show');
 Route::get('/garantias/documento', [WarrantyController::class, 'document'])->name('warranty.document');
 Route::get('/carrito', [CartController::class, 'index'])->name('cart.index');
@@ -57,6 +59,9 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
         Route::get('pedidos', [OrderAdminController::class, 'index'])->name('orders.index');
         Route::get('pedidos/{order}', [OrderAdminController::class, 'show'])->name('orders.show');
         Route::patch('pedidos/{order}/estado', [OrderAdminController::class, 'updateStatus'])->name('orders.status');
+        Route::patch('pedidos/{order}/pago', [OrderAdminController::class, 'updatePayment'])->name('orders.payment');
+        Route::get('pedidos/{order}/comprobante', [OrderAdminController::class, 'receipt'])->name('orders.receipt');
+        Route::post('pedidos/{order}/mensajes', [OrderMessageController::class, 'store'])->name('orders.messages.store');
         Route::get('garantias/administrar', [WarrantyController::class, 'edit'])->name('warranty.admin.edit');
         Route::post('garantias/administrar', [WarrantyController::class, 'update'])->name('warranty.admin.update');
     });

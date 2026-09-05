@@ -15,7 +15,7 @@ class PcBuilderController extends Controller
     {
         $steps = $builder->steps();
         $selected = $builder->selected();
-        $firstIncomplete = collect($steps)->search(fn (array $step) => ! $selected->has($step['slug']));
+        $firstIncomplete = collect($steps)->search(fn (array $step) => ! $builder->isStepComplete($step['slug']));
         $maximumStep = $firstIncomplete === false ? count($steps) : $firstIncomplete + 1;
         $currentNumber = min(max((int) $request->integer('paso', 1), 1), $maximumStep);
         $currentStep = $steps[$currentNumber - 1];
@@ -25,9 +25,10 @@ class PcBuilderController extends Controller
             'selected' => $selected,
             'currentStep' => $currentStep,
             'currentNumber' => $currentNumber,
-            'options' => $builder->options($currentStep['slug']),
+            'options' => $builder->options($currentStep['slug'], $request->only(['buscar', 'tipo'])),
             'total' => $builder->total(),
             'complete' => $builder->isComplete(),
+            'usesIncludedCooler' => $builder->usesIncludedCooler(),
         ]);
     }
 
@@ -60,6 +61,16 @@ class PcBuilderController extends Controller
         return redirect()->route('pc-builder.index')->with('status', 'Configuración reiniciada.');
     }
 
+    public function skipCooling(PcBuilder $builder): RedirectResponse
+    {
+        if (! $builder->skipIncludedCooler()) {
+            return back()->withErrors(['builder' => 'Este procesador no incluye refrigeración de fábrica.']);
+        }
+
+        return redirect()->route('pc-builder.index', ['paso' => 9])
+            ->with('status', 'Se utilizará el cooler incluido con el procesador.');
+    }
+
     public function addToCart(PcBuilder $builder, Cart $cart): RedirectResponse
     {
         if (! $builder->isComplete()) {
@@ -75,6 +86,8 @@ class PcBuilderController extends Controller
         foreach ($builder->selected() as $product) {
             $cart->put($product, max(1, $cart->quantity($product)));
         }
+
+        session(['cart_pc_build' => true]);
 
         $builder->clear();
 

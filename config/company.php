@@ -15,6 +15,21 @@ return [
         'Domingo' => '10:00 a 17:00',
     ],
     'payment_methods' => ['Transferencia', 'Efectivo', 'Tarjetas de crédito'],
+    'pricing' => [
+        'card_surcharge_percent' => 17,
+    ],
+    'shipping' => [
+        'carrier' => 'Tramaco Express',
+        'standard' => 15,
+        'with_monitor' => 20,
+        'free_globally' => (bool) env('WEPI_FREE_SHIPPING', false),
+        'free_codes' => ['ENVIOGRATIS'],
+    ],
+    'demo_bank_accounts' => [
+        ['bank' => 'Banco Pichincha', 'type' => 'Cuenta corriente', 'number' => 'DEMO-2100000001'],
+        ['bank' => 'Banco Guayaquil', 'type' => 'Cuenta corriente', 'number' => 'DEMO-2200000002'],
+    ],
+    'bank_holder' => 'WEPI COMP SAS',
     'socials' => [
         'Instagram' => 'https://www.instagram.com/wepicomp/',
         'Facebook' => 'https://www.facebook.com/194496247085770',

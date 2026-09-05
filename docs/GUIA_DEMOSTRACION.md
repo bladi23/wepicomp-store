@@ -30,21 +30,27 @@ Esta guía propone un recorrido de 10 a 15 minutos para presentar las funciones 
 - Seleccionar un procesador.
 - Mostrar que la placa madre se filtra por socket.
 - Continuar con RAM, almacenamiento, tarjeta gráfica, gabinete, fuente y refrigeración.
+- Si el procesador incluye cooler, mostrar la opción para utilizarlo sin agregar otro producto.
+- Filtrar la refrigeración por aire o líquida y señalar los sockets compatibles.
 - Explicar las validaciones de tipo de RAM, formato y potencia.
-- Mostrar el total y enviar la configuración al carrito.
+- Mostrar los precios para efectivo y tarjeta, dejar el monitor como opcional y enviar la configuración al carrito.
 
 ### 4. Autenticación y cliente
 
 - Registrar o iniciar sesión como cliente.
-- Confirmar el pedido local.
-- Abrir **Mis pedidos** y mostrar el estado de la solicitud.
-- Aclarar que la versión local no procesa pagos ni genera facturas.
+- Completar identificación, contacto y dirección para Tramaco Express.
+- Mostrar la tarifa de $15, la tarifa de $20 con monitor y el cupón `ENVIOGRATIS`.
+- Elegir depósito o transferencia, enseñar las cuentas ficticias y subir un comprobante de prueba.
+- Abrir **Mis pedidos** y mostrar el estado y las notificaciones.
+- Aclarar que las cuentas, tarjeta y comprobante son demostrativos; PayPal Sandbox aún requiere credenciales.
 
 ### 5. Empleado
 
 - Iniciar sesión como empleado.
 - Mostrar productos, categorías, stock y pedidos.
 - Cambiar el estado de un pedido.
+- Descargar el comprobante privado, aprobarlo y enviar un mensaje al cliente.
+- Abrir el enlace de WhatsApp con el texto del pedido preparado.
 - Abrir el módulo de garantías y explicar la publicación del PDF.
 
 ### 6. Administrador
@@ -77,4 +83,3 @@ Presentar como evolución, no como una función ya terminada:
 ## Cierre sugerido
 
 “WEPI COMP Store demuestra un flujo completo desde la consulta del producto hasta la administración del pedido. La arquitectura actual permite integrar posteriormente PERCEO y una pasarela de pago sin confundir esas mejoras futuras con el alcance funcional que presentamos hoy.”
-

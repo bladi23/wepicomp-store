@@ -97,7 +97,7 @@ Después de modificar el archivo `.env`, ejecutar `php artisan config:clear`. El
 |---|---|
 | Administrador | Empleados, inventario, pedidos, accesos y garantías |
 | Empleado | Inventario, pedidos y documento de garantías |
-| Cliente | Catálogo, carrito, checkout local e historial de pedidos |
+| Cliente | Catálogo, carrito, checkout, comprobantes e historial de mensajes |
 | Visitante | Portada, catálogo, Arma tu PC, carrito e información pública |
 
 ## Rutas para la demostración
@@ -124,6 +124,17 @@ El documento se guarda en el disco público con un nombre estable y reemplaza la
 ## Imágenes de productos
 
 Consulta los criterios y el procedimiento de entrega en [docs/GUIA_IMAGENES_PRODUCTOS.md](docs/GUIA_IMAGENES_PRODUCTOS.md). La lista exacta de los 38 productos seleccionados está en [docs/LISTA_IMAGENES_PRODUCTOS.md](docs/LISTA_IMAGENES_PRODUCTOS.md).
+
+## Precios, envíos y pagos de demostración
+
+- `precio` representa el valor para efectivo, depósito o transferencia.
+- Tarjeta y PayPal aplican un incremento configurable del 17 %.
+- Tramaco Express cuesta $15 o $20 cuando el pedido incluye monitor.
+- El cupón académico `ENVIOGRATIS` elimina el costo de transporte.
+- `WEPI_FREE_SHIPPING=true` activa una promoción global y muestra el aviso en la tienda.
+- Los números bancarios incluidos son ficticios y están identificados como demostrativos.
+- Los comprobantes se guardan en almacenamiento privado y solo el personal puede descargarlos.
+- PayPal Sandbox permanece deshabilitado hasta configurar credenciales y captura del lado del servidor.
 
 ## Calidad y pruebas
 

@@ -11,7 +11,8 @@ class Product extends Model
     protected $fillable = [
         'category_id', 'sku', 'nombre', 'descripcion', 'precio', 'stock',
         'categoria', 'socket', 'tipo_ram', 'formato', 'potencia_w',
-        'potencia_recomendada_w', 'imagen_url', 'imagen_path', 'activo',
+        'potencia_recomendada_w', 'incluye_cooler', 'cooler_incluido',
+        'tipo_refrigeracion', 'tamano_radiador_mm', 'imagen_url', 'imagen_path', 'activo',
     ];
 
     protected function casts(): array
@@ -21,8 +22,15 @@ class Product extends Model
             'stock' => 'integer',
             'potencia_w' => 'integer',
             'potencia_recomendada_w' => 'integer',
+            'incluye_cooler' => 'boolean',
+            'tamano_radiador_mm' => 'integer',
             'activo' => 'boolean',
         ];
+    }
+
+    public function cardPrice(): float
+    {
+        return round((float) $this->precio * 1.17, 2);
     }
 
     public function category(): BelongsTo

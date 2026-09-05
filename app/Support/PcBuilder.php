@@ -36,7 +36,7 @@ class PcBuilder
         return Product::query()->with('category')->whereIn('id', $ids)->get()->keyBy('category.slug');
     }
 
-    public function options(string $slug): Collection
+    public function options(string $slug, array $filters = []): Collection
     {
         $selected = $this->selected();
         $query = Product::query()
@@ -72,6 +72,17 @@ class PcBuilder
                     ->orWhere('socket', 'like', $socket.',%')
                     ->orWhere('socket', 'like', '%,'.$socket)
                     ->orWhere('socket', 'like', '%,'.$socket.',%');
+            });
+        }
+
+        if ($slug === 'refrigeracion' && in_array($filters['tipo'] ?? null, ['aire', 'liquida'], true)) {
+            $query->where('tipo_refrigeracion', $filters['tipo']);
+        }
+
+        if ($search = trim((string) ($filters['buscar'] ?? ''))) {
+            $query->where(function (Builder $query) use ($search) {
+                $query->where('nombre', 'like', "%{$search}%")
+                    ->orWhere('sku', 'like', "%{$search}%");
             });
         }
 
@@ -120,13 +131,45 @@ class PcBuilder
         session()->forget(self::SESSION_KEY);
     }
 
+    public function skipIncludedCooler(): bool
+    {
+        $cpu = $this->selected()->get('procesador');
+
+        if (! $cpu?->incluye_cooler) {
+            return false;
+        }
+
+        $config = session(self::SESSION_KEY, []);
+        $config['refrigeracion'] = 0;
+        unset($config['monitor']);
+        session([self::SESSION_KEY => $config]);
+
+        return true;
+    }
+
+    public function usesIncludedCooler(): bool
+    {
+        return session(self::SESSION_KEY.'.refrigeracion') === 0;
+    }
+
+    public function isStepComplete(string $slug): bool
+    {
+        if ($slug === 'monitor') {
+            return true;
+        }
+
+        if ($slug === 'refrigeracion' && $this->usesIncludedCooler()) {
+            return true;
+        }
+
+        return $this->selected()->has($slug);
+    }
+
     public function isComplete(): bool
     {
-        $selected = $this->selected();
-
         return collect($this->steps())
             ->where('required', true)
-            ->every(fn (array $step) => $selected->has($step['slug']));
+            ->every(fn (array $step) => $this->isStepComplete($step['slug']));
     }
 
     public function total(): float

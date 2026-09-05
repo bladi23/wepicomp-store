@@ -7,6 +7,8 @@ use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class CartAndOrderFlowTest extends TestCase
@@ -49,20 +51,15 @@ class CartAndOrderFlowTest extends TestCase
 
         $response = $this->actingAs($customer)
             ->withSession(['cart' => [$product->id => 2]])
-            ->post(route('checkout.store'), [
-                'customer_name' => 'Cliente Demo',
-                'customer_email' => 'cliente@example.com',
-                'customer_phone' => '0999999999',
-                'delivery_address' => 'Santo Domingo, Ecuador',
-                'notes' => 'Llamar antes de entregar',
-            ]);
+            ->post(route('checkout.store'), $this->orderData());
 
         $order = Order::with('items')->firstOrFail();
         $response->assertRedirect(route('customer.orders.show', $order))->assertSessionMissing('cart');
         $this->assertSame(Order::STATUS_PENDING, $order->status);
         $this->assertSame(2, $order->items->first()->quantity);
         $this->assertSame(3, $product->fresh()->stock);
-        $this->assertEquals(900, $order->total);
+        $this->assertEquals(915, $order->total);
+        $this->assertEquals(15, $order->shipping_cost);
     }
 
     public function test_checkout_fails_safely_if_stock_changed(): void
@@ -72,12 +69,7 @@ class CartAndOrderFlowTest extends TestCase
 
         $this->actingAs($customer)
             ->withSession(['cart' => [$product->id => 2]])
-            ->post(route('checkout.store'), [
-                'customer_name' => 'Cliente Demo',
-                'customer_email' => 'cliente@example.com',
-                'customer_phone' => '0999999999',
-                'delivery_address' => 'Santo Domingo, Ecuador',
-            ])->assertSessionHasErrors('cart');
+            ->post(route('checkout.store'), $this->orderData())->assertSessionHasErrors('cart');
 
         $this->assertDatabaseCount('orders', 0);
         $this->assertSame(1, $product->fresh()->stock);
@@ -88,6 +80,57 @@ class CartAndOrderFlowTest extends TestCase
         $customer = User::factory()->create(['role' => User::ROLE_CUSTOMER]);
 
         $this->actingAs($customer)->get(route('orders.index'))->assertForbidden();
+    }
+
+    public function test_card_price_has_seventeen_percent_surcharge_and_monitor_shipping(): void
+    {
+        $monitor = $this->product(['precio' => 100]);
+        $monitor->category->update(['slug' => 'monitor']);
+        $customer = User::factory()->create(['role' => User::ROLE_CUSTOMER]);
+
+        $this->actingAs($customer)
+            ->withSession(['cart' => [$monitor->id => 1]])
+            ->post(route('checkout.store'), $this->orderData(['payment_method' => 'card_demo']))
+            ->assertSessionHasNoErrors();
+
+        $order = Order::firstOrFail();
+        $this->assertEquals(17, $order->payment_surcharge);
+        $this->assertEquals(20, $order->shipping_cost);
+        $this->assertEquals(137, $order->total);
+    }
+
+    public function test_transfer_requires_and_privately_stores_receipt(): void
+    {
+        Storage::fake('local');
+        $product = $this->product(['precio' => 100]);
+        $customer = User::factory()->create(['role' => User::ROLE_CUSTOMER]);
+
+        $this->actingAs($customer)
+            ->withSession(['cart' => [$product->id => 1]])
+            ->post(route('checkout.store'), $this->orderData([
+                'payment_method' => 'bank_transfer',
+                'receipt' => UploadedFile::fake()->image('comprobante.jpg'),
+            ]))->assertSessionHasNoErrors();
+
+        $order = Order::firstOrFail();
+        $this->assertSame('pending_review', $order->payment_status);
+        Storage::disk('local')->assertExists($order->receipt_path);
+    }
+
+    public function test_free_shipping_coupon_removes_tramaco_cost(): void
+    {
+        $product = $this->product(['precio' => 100]);
+        $customer = User::factory()->create(['role' => User::ROLE_CUSTOMER]);
+
+        $this->actingAs($customer)
+            ->withSession(['cart' => [$product->id => 1]])
+            ->post(route('checkout.store'), $this->orderData(['promotion_code' => 'enviogratis']))
+            ->assertSessionHasNoErrors();
+
+        $order = Order::firstOrFail();
+        $this->assertTrue($order->free_shipping);
+        $this->assertEquals(0, $order->shipping_cost);
+        $this->assertEquals(100, $order->total);
     }
 
     public function test_staff_can_cancel_an_order_and_stock_is_restored_once(): void
@@ -125,6 +168,38 @@ class CartAndOrderFlowTest extends TestCase
         $this->assertSame(10, $product->fresh()->stock);
     }
 
+    public function test_staff_message_is_visible_to_customer_and_marked_as_read(): void
+    {
+        $customer = User::factory()->create(['role' => User::ROLE_CUSTOMER]);
+        $employee = User::factory()->employee()->create();
+        $order = Order::create([
+            'user_id' => $customer->id,
+            'order_number' => 'WEP-MESSAGE-001',
+            'status' => Order::STATUS_PENDING,
+            'subtotal' => 100,
+            'total' => 115,
+            'customer_name' => $customer->name,
+            'customer_email' => $customer->email,
+            'customer_phone' => '0999999999',
+            'delivery_address' => 'Santo Domingo',
+            'payment_method' => 'cash',
+        ]);
+
+        $this->actingAs($employee)
+            ->post(route('orders.messages.store', $order), ['body' => 'Todo aprobado.'])
+            ->assertSessionHasNoErrors();
+
+        $message = $order->messages()->firstOrFail();
+        $this->assertNull($message->customer_read_at);
+
+        $this->actingAs($customer)
+            ->get(route('customer.orders.show', $order))
+            ->assertOk()
+            ->assertSee('Todo aprobado.');
+
+        $this->assertNotNull($message->fresh()->customer_read_at);
+    }
+
     private function product(array $attributes = []): Product
     {
         $category = Category::create(['name' => 'Procesadores', 'slug' => 'procesadores', 'active' => true]);
@@ -138,5 +213,25 @@ class CartAndOrderFlowTest extends TestCase
             'categoria' => $category->slug,
             'activo' => true,
         ], $attributes));
+    }
+
+    private function orderData(array $overrides = []): array
+    {
+        return array_merge([
+            'customer_name' => 'Cliente Demo',
+            'customer_email' => 'cliente@example.com',
+            'customer_phone' => '0999999999',
+            'identification_type' => 'cedula',
+            'identification_number' => '1712345678',
+            'province' => 'Santo Domingo de los Tsáchilas',
+            'city' => 'Santo Domingo',
+            'parish' => 'Bombolí',
+            'address_line1' => 'Av. Chone km 2',
+            'address_reference' => 'Cerca del centro comercial',
+            'recipient_name' => 'Cliente Demo',
+            'notes' => 'Llamar antes de entregar',
+            'payment_method' => 'cash',
+            'terms' => '1',
+        ], $overrides);
     }
 }
