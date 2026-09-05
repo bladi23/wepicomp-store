@@ -214,6 +214,7 @@ class ProductSeeder extends Seeder
             'R-CG580-BKADA4-G-2' => 'deepcool-cg580-4f-v2.png',
             'AQUARONX-CURVEGIGA10-WH' => 'armaggeddon-aquaron-x-curve.png',
             'GP-P650G PG5' => 'gigabyte-p650g-pg5.png',
+            'GP-UD850GM PG5 ICE' => 'gigabyte-ud850gm-pg5-ice.png',
             'R-LE720-BKAMMN-G-1' => 'deepcool-le720.png',
             'SKELETON 360 ARGB' => 'antec-skeleton-360.png',
             'INF20VBK' => 'infinytek-inf20vbk.png',

@@ -1,6 +1,6 @@
 # Lista de imágenes pendientes
 
-Usa esta lista junto con la [guía de imágenes](GUIA_IMAGENES_PRODUCTOS.md). Se necesita una imagen principal por producto. Al 4 de septiembre de 2026 se recibieron y publicaron 37 imágenes.
+Usa esta lista junto con la [guía de imágenes](GUIA_IMAGENES_PRODUCTOS.md). Se necesita una imagen principal por producto. Al 4 de septiembre de 2026 se recibieron y publicaron las 38 imágenes.
 
 ## Componentes para Arma tu PC
 
@@ -42,7 +42,7 @@ Usa esta lista junto con la [guía de imágenes](GUIA_IMAGENES_PRODUCTOS.md). Se
 ### Fuentes de poder
 
 - [x] Gigabyte P650G PG5 650W 80 Plus Gold
-- [ ] Gigabyte UD850GM PG5 ICE 850W 80 Plus Gold — pendiente una fotografía de la versión ICE blanca
+- [x] Gigabyte UD850GM PG5 ICE 850W 80 Plus Gold
 
 ### Refrigeración
 

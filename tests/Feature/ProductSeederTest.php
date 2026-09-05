@@ -29,8 +29,8 @@ class ProductSeederTest extends TestCase
         $this->assertSame(850, $gpu->potencia_recomendada_w);
 
         $whitePowerSupply = Product::query()->where('sku', 'GP-UD850GM PG5 ICE')->firstOrFail();
-        $this->assertNull($whitePowerSupply->imagen_url);
-        $this->assertSame(37, Product::query()->whereNotNull('imagen_url')->count());
+        $this->assertSame('images/products/gigabyte-ud850gm-pg5-ice.png', $whitePowerSupply->imagen_url);
+        $this->assertSame(38, Product::query()->whereNotNull('imagen_url')->count());
     }
 
     public function test_inventory_seeder_is_idempotent(): void
