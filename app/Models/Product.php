@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Storage;
 
 class Product extends Model
 {
@@ -27,5 +28,22 @@ class Product extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
+    }
+
+    public function imageSource(): ?string
+    {
+        if ($this->imagen_path) {
+            return Storage::disk('public')->url($this->imagen_path);
+        }
+
+        if (! $this->imagen_url) {
+            return null;
+        }
+
+        if (str_starts_with($this->imagen_url, 'http://') || str_starts_with($this->imagen_url, 'https://')) {
+            return $this->imagen_url;
+        }
+
+        return asset(ltrim($this->imagen_url, '/'));
     }
 }

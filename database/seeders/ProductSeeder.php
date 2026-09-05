@@ -25,6 +25,8 @@ class ProductSeeder extends Seeder
             foreach ($definition['products'] as $product) {
                 $productData = $product;
                 unset($productData['description']);
+                $image = $this->productImages()[$product['sku']] ?? null;
+                $productData['imagen_url'] = $image ? 'images/products/'.$image : null;
 
                 Product::updateOrCreate(
                     ['sku' => $product['sku']],
@@ -187,6 +189,50 @@ class ProductSeeder extends Seeder
             'WEP-GPU-001', 'WEP-GPU-002', 'WEP-CASE-001', 'WEP-CASE-002',
             'WEP-PSU-001', 'WEP-PSU-002', 'WEP-COOL-001', 'WEP-COOL-002',
             'WEP-MON-001',
+        ];
+    }
+
+    /** @return array<string, string> */
+    private function productImages(): array
+    {
+        return [
+            'AMD/5-5600GT' => 'amd-ryzen-5-5600gt.png',
+            'AMD/5-8600G' => 'amd-ryzen-5-8600g.png',
+            'AMD/9-7900X' => 'amd-ryzen-9-7900x.png',
+            'PRIME B550M-A AC' => 'asus-prime-b550m-a-ac-wifi.png',
+            'PRO B550M-P WIFI6E' => 'msi-pro-b550m-p-wifi-6e.png',
+            'TUF GAMING A620M-PLUS WIFI' => 'asus-tuf-gaming-a620m-plus-wifi.png',
+            'AD4U320016G22-SGN' => 'adata-ddr4-16gb-3200.png',
+            'KF432C16BB/8' => 'kingston-fury-beast-ddr4-8gb.png',
+            'AX5U5600C4616G-SLABRBK' => 'adata-xpg-lancer-ddr5-16gb.png',
+            'SNV3S/500G' => 'kingston-nv3-500gb.png',
+            'SPATIUM S270/480GB' => 'msi-spatium-s270-480gb.png',
+            'SNV3S/1000G' => 'kingston-nv3-1tb.png',
+            'DUAL-RTX3050-O6G' => 'asus-rtx-3050-6gb.png',
+            'GV-N5060WF2MAX OC-8GD' => 'gigabyte-rtx-5060-8gb.png',
+            'TUF-RTX5080-O16G-GAMING' => 'asus-rtx-5080-16gb.png',
+            'R-CG580-BKADA4-G-2' => 'deepcool-cg580-4f-v2.png',
+            'AQUARONX-CURVEGIGA10-WH' => 'armaggeddon-aquaron-x-curve.png',
+            'GP-P650G PG5' => 'gigabyte-p650g-pg5.png',
+            'R-LE720-BKAMMN-G-1' => 'deepcool-le720.png',
+            'SKELETON 360 ARGB' => 'antec-skeleton-360.png',
+            'INF20VBK' => 'infinytek-inf20vbk.png',
+            '20VM0-GS27FABT-2SAR' => 'gigabyte-gs27fa.png',
+            'IDEAPAD SLIM 3 15IAN8' => 'lenovo-ideapad-slim-3.png',
+            'HP 255R G10/ R7' => 'hp-255r-g10.png',
+            '15-fb3019la' => 'hp-victus-15-fb3019la.png',
+            'K522WLR-RGB RED' => 'redragon-kumara-k522.png',
+            'LOGITECH/G413-TKL-SE' => 'logitech-g413-tkl-se.png',
+            '910-005790' => 'logitech-g203.png',
+            'LOGITECH-G502-HERO' => 'logitech-g502-hero.png',
+            'RZ04-03240100-R3U1' => 'razer-blackshark-v2-x.png',
+            'LOGITECH/G733-BK' => 'logitech-g733.png',
+            'CUDY/WR6500' => 'cudy-wr6500.png',
+            'TL-WA855RE' => 'tp-link-tl-wa855re.png',
+            'C11CL62301' => 'epson-ecotank-l3350.png',
+            'CANON/G3180' => 'canon-pixma-g3180.png',
+            'GENIUS-2000X2' => 'genius-facecam-2000x2.png',
+            'POTENZZA/CITY-1500VA' => 'potenzza-city-1500va.png',
         ];
     }
 }

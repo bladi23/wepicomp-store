@@ -1,5 +1,6 @@
 /.phpunit.cache
 /node_modules
+/tmp
 /public/build
 /public/fonts-manifest.dev.json
 /public/hot

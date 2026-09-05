@@ -23,9 +23,14 @@ class ProductSeederTest extends TestCase
         $this->assertSame(9, $processor->stock);
         $this->assertSame('234.00', $processor->precio);
         $this->assertSame('AM4', $processor->socket);
+        $this->assertSame('images/products/amd-ryzen-5-5600gt.png', $processor->imagen_url);
 
         $gpu = Product::query()->where('sku', 'TUF-RTX5080-O16G-GAMING')->firstOrFail();
         $this->assertSame(850, $gpu->potencia_recomendada_w);
+
+        $whitePowerSupply = Product::query()->where('sku', 'GP-UD850GM PG5 ICE')->firstOrFail();
+        $this->assertNull($whitePowerSupply->imagen_url);
+        $this->assertSame(37, Product::query()->whereNotNull('imagen_url')->count());
     }
 
     public function test_inventory_seeder_is_idempotent(): void

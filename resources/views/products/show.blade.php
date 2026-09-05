@@ -14,8 +14,8 @@
         <article class="mt-5 overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
             <div class="grid lg:grid-cols-2">
                 <div class="min-h-80 bg-zinc-100 dark:bg-zinc-800">
-                    @if ($product->imagen_path)
-                        <img src="{{ Storage::url($product->imagen_path) }}" alt="{{ $product->nombre }}" class="h-full max-h-[560px] w-full object-contain p-6">
+                    @if ($product->imageSource())
+                        <img src="{{ $product->imageSource() }}" alt="{{ $product->nombre }}" class="h-full max-h-[560px] w-full object-contain p-6">
                     @else
                         <div class="flex min-h-96 items-center justify-center bg-gradient-to-br from-blue-600 to-indigo-900 text-white"><div class="text-center"><div class="text-7xl">◈</div><div class="mt-3 text-sm font-semibold uppercase tracking-[0.3em]">WepiComp</div></div></div>
                     @endif

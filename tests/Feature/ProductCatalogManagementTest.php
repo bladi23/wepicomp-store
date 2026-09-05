@@ -46,6 +46,16 @@ class ProductCatalogManagementTest extends TestCase
         $this->get(route('catalogo'))->assertOk()->assertSee('Ryzen visible')->assertDontSee('Producto oculto')->assertDontSee('Categoría oculta');
     }
 
+    public function test_catalog_displays_a_bundled_product_image(): void
+    {
+        $category = Category::create(['name' => 'Procesadores', 'slug' => 'procesadores', 'active' => true]);
+        $this->product($category, ['imagen_url' => 'images/products/amd-ryzen-5-5600gt.png']);
+
+        $this->get(route('catalogo'))
+            ->assertOk()
+            ->assertSee(asset('images/products/amd-ryzen-5-5600gt.png'));
+    }
+
     public function test_catalog_can_search_filter_sort_and_paginate_products(): void
     {
         $processors = Category::create(['name' => 'Procesadores', 'slug' => 'procesadores', 'active' => true]);
