@@ -2,10 +2,20 @@
 <div class="grid gap-5 md:grid-cols-2">
     <flux:input name="sku" label="SKU" :value="old('sku', $product->sku)" placeholder="WEP-00001" required />
     <flux:select name="category_id" label="Categoría" required><option value="">Selecciona una categoría</option>@foreach ($categories as $category)<option value="{{ $category->id }}" @selected((string) old('category_id', $product->category_id) === (string) $category->id)>{{ $category->name }}</option>@endforeach</flux:select>
+    <flux:input name="brand" label="Marca" :value="old('brand', $product->brand)" placeholder="ASUS, Cougar, DeepCool..." />
     <div class="md:col-span-2"><flux:input name="nombre" label="Nombre" :value="old('nombre', $product->nombre)" required /></div>
     <div class="md:col-span-2"><flux:textarea name="descripcion" label="Descripción" rows="3">{{ old('descripcion', $product->descripcion) }}</flux:textarea></div>
     <flux:input name="precio" label="Precio efectivo o transferencia" type="number" min="0" step="0.01" :value="old('precio', $product->precio)" required />
     <flux:input name="stock" label="Stock" type="number" min="0" step="1" :value="old('stock', $product->stock ?? 0)" required />
+    <div class="md:col-span-2 rounded-2xl border border-orange-200 bg-orange-50 p-5 dark:border-orange-900 dark:bg-orange-950/30">
+        <h2 class="font-semibold text-orange-900 dark:text-orange-200">Promoción del producto</h2>
+        <p class="mt-1 text-sm text-orange-700 dark:text-orange-300">Coloca 0 para precio normal. Las fechas son opcionales; sin fechas, el descuento permanece activo hasta que lo cambies.</p>
+        <div class="mt-4 grid gap-5 md:grid-cols-3">
+            <flux:input name="discount_percent" label="Descuento (%)" type="number" min="0" max="90" step="0.01" :value="old('discount_percent', $product->discount_percent ?? 0)" />
+            <flux:input name="promotion_starts_at" label="Inicio de promoción" type="datetime-local" :value="old('promotion_starts_at', $product->promotion_starts_at?->format('Y-m-d\TH:i'))" />
+            <flux:input name="promotion_ends_at" label="Fin de promoción" type="datetime-local" :value="old('promotion_ends_at', $product->promotion_ends_at?->format('Y-m-d\TH:i'))" />
+        </div>
+    </div>
     <flux:input name="socket" label="Socket (opcional)" :value="old('socket', $product->socket)" placeholder="AM5" />
     <flux:input name="tipo_ram" label="Tipo de RAM (opcional)" :value="old('tipo_ram', $product->tipo_ram)" placeholder="DDR5" />
     <flux:select name="ram_slots" label="Slots de RAM (placas madre)"><option value="">No aplica</option>@foreach([2, 4, 8] as $slots)<option value="{{ $slots }}" @selected((string) old('ram_slots', $product->ram_slots) === (string) $slots)>{{ $slots }} slots</option>@endforeach</flux:select>

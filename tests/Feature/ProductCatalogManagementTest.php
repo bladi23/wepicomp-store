@@ -76,6 +76,40 @@ class ProductCatalogManagementTest extends TestCase
             ->assertViewHas('productos', fn ($products) => $products->total() === 2);
     }
 
+    public function test_brand_banner_links_to_a_filtered_catalog(): void
+    {
+        $category = Category::create(['name' => 'Gráficas', 'slug' => 'graficas', 'active' => true]);
+        $this->product($category, ['nombre' => 'ASUS RTX', 'sku' => 'ASUS-1', 'brand' => 'ASUS']);
+        $this->product($category, ['nombre' => 'DeepCool Case', 'sku' => 'DEEP-1', 'brand' => 'DeepCool']);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('Marcas aliadas')
+            ->assertSee('ASUS')
+            ->assertSee('Cougar')
+            ->assertSee('setInterval(() => show((current + 1) % slides.length), 3000)', false);
+
+        $this->get(route('catalogo', ['marca' => 'ASUS']))
+            ->assertOk()
+            ->assertSee('Marca: ASUS')
+            ->assertSee('ASUS RTX')
+            ->assertDontSee('DeepCool Case');
+    }
+
+    public function test_home_only_displays_current_promotions(): void
+    {
+        $category = Category::create(['name' => 'Periféricos', 'slug' => 'perifericos', 'active' => true]);
+        $this->product($category, ['nombre' => 'Mouse en oferta', 'sku' => 'SALE-1', 'precio' => 100, 'discount_percent' => 20]);
+        $this->product($category, ['nombre' => 'Oferta vencida', 'sku' => 'SALE-2', 'discount_percent' => 25, 'promotion_ends_at' => now()->subDay()]);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('Ofertas del mes')
+            ->assertSee('Mouse en oferta')
+            ->assertSee('$80.00')
+            ->assertViewHas('ofertas', fn ($offers) => $offers->pluck('sku')->all() === ['SALE-1']);
+    }
+
     public function test_catalog_searches_by_sku_and_description(): void
     {
         $category = Category::create(['name' => 'Procesadores', 'slug' => 'procesadores', 'active' => true]);
@@ -112,7 +146,9 @@ class ProductCatalogManagementTest extends TestCase
             'sku' => 'CPU-100',
             'nombre' => 'Ryzen 9',
             'descripcion' => 'Procesador de alto rendimiento',
+            'brand' => 'asus',
             'precio' => '599.90',
+            'discount_percent' => 10,
             'stock' => 4,
             'socket' => 'AM5',
             'tipo_ram' => 'DDR5',
@@ -124,6 +160,9 @@ class ProductCatalogManagementTest extends TestCase
         $product = Product::where('sku', 'CPU-100')->firstOrFail();
         Storage::disk('public')->assertExists($product->imagen_path);
         $this->assertSame($category->id, $product->category_id);
+        $this->assertSame('ASUS', $product->brand);
+        $this->assertEquals(10, $product->discount_percent);
+        $this->assertEquals(539.91, $product->cashPrice());
     }
 
     public function test_product_validation_rejects_duplicate_sku_and_negative_values(): void

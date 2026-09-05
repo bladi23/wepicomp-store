@@ -244,7 +244,7 @@ class PcBuilder
     public function total(): float
     {
         return (float) $this->selected()->sum(
-            fn (Product $product) => (float) $product->precio * $this->quantity($product->category->slug),
+            fn (Product $product) => $product->cashPrice() * $this->quantity($product->category->slug),
         );
     }
 }

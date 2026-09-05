@@ -23,7 +23,7 @@ class Cart
             ->get()
             ->map(function (Product $product) use ($quantities): Product {
                 $product->cart_quantity = (int) $quantities[$product->id];
-                $product->cart_line_total = (float) $product->precio * $product->cart_quantity;
+                $product->cart_line_total = $product->cashPrice() * $product->cart_quantity;
 
                 return $product;
             });

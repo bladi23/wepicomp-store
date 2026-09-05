@@ -34,6 +34,10 @@ class ProductSeeder extends Seeder
                         'category_id' => $category->id,
                         'categoria' => $slug,
                         'descripcion' => $product['description'],
+                        'brand' => $this->brandFor($product['nombre']),
+                        'discount_percent' => 0,
+                        'promotion_starts_at' => null,
+                        'promotion_ends_at' => null,
                         'socket' => null,
                         'tipo_ram' => null,
                         'ram_slots' => null,
@@ -96,7 +100,7 @@ class ProductSeeder extends Seeder
             'tarjeta-grafica' => [
                 'name' => 'Tarjeta Gráfica', 'description' => 'Tarjetas gráficas dedicadas para juegos y creación.',
                 'products' => [
-                    ['sku' => 'DUAL-RTX3050-O6G', 'nombre' => 'ASUS Dual GeForce RTX 3050 OC 6GB', 'description' => 'Dos ventiladores, memoria GDDR6 y PCIe 4.0.', 'precio' => 350, 'stock' => 4, 'potencia_recomendada_w' => 550],
+                    ['sku' => 'DUAL-RTX3050-O6G', 'nombre' => 'ASUS Dual GeForce RTX 3050 OC 6GB', 'description' => 'Dos ventiladores, memoria GDDR6 y PCIe 4.0.', 'precio' => 350, 'discount_percent' => 8, 'stock' => 4, 'potencia_recomendada_w' => 550],
                     ['sku' => 'GV-N5060WF2MAX OC-8GD', 'nombre' => 'Gigabyte GeForce RTX 5060 Windforce MAX OC 8GB', 'description' => 'Dos ventiladores, memoria GDDR7 y PCIe 5.0.', 'precio' => 580, 'stock' => 3, 'potencia_recomendada_w' => 650],
                     ['sku' => 'TUF-RTX5080-O16G-GAMING', 'nombre' => 'ASUS TUF Gaming GeForce RTX 5080 OC 16GB', 'description' => 'Tres ventiladores, memoria GDDR7 y PCIe 5.0.', 'precio' => 2427, 'stock' => 1, 'potencia_recomendada_w' => 850],
                 ],
@@ -104,7 +108,7 @@ class ProductSeeder extends Seeder
             'gabinete' => [
                 'name' => 'Gabinete', 'description' => 'Gabinetes compatibles con distintos formatos de placa.',
                 'products' => [
-                    ['sku' => 'R-CG580-BKADA4-G-2', 'nombre' => 'DeepCool CG580 4F V2 ARGB', 'description' => 'Gabinete negro con vidrio templado y cuatro ventiladores ARGB.', 'precio' => 105, 'stock' => 4, 'formato' => 'ATX,Micro-ATX,ITX'],
+                    ['sku' => 'R-CG580-BKADA4-G-2', 'nombre' => 'DeepCool CG580 4F V2 ARGB', 'description' => 'Gabinete negro con vidrio templado y cuatro ventiladores ARGB.', 'precio' => 105, 'discount_percent' => 10, 'stock' => 4, 'formato' => 'ATX,Micro-ATX,ITX'],
                     ['sku' => 'AQUARONX-CURVEGIGA10-WH', 'nombre' => 'Armaggeddon Aquaron X-Curve Giga 10 ARGB', 'description' => 'Gabinete blanco con vidrio templado y diez ventiladores.', 'precio' => 117, 'stock' => 4, 'formato' => 'ATX,Micro-ATX,ITX'],
                 ],
             ],
@@ -147,7 +151,7 @@ class ProductSeeder extends Seeder
             'mouse' => [
                 'name' => 'Mouse', 'description' => 'Mouse para uso diario y gaming.',
                 'products' => [
-                    ['sku' => '910-005790', 'nombre' => 'Mouse Logitech G203 negro', 'description' => 'Mouse gaming alámbrico Logitech G203.', 'precio' => 30, 'stock' => 5],
+                    ['sku' => '910-005790', 'nombre' => 'Mouse Logitech G203 negro', 'description' => 'Mouse gaming alámbrico Logitech G203.', 'precio' => 30, 'discount_percent' => 15, 'stock' => 5],
                     ['sku' => 'LOGITECH-G502-HERO', 'nombre' => 'Mouse Logitech G502 Hero negro', 'description' => 'Mouse gaming con sensor Hero y botones programables.', 'precio' => 70, 'stock' => 3],
                 ],
             ],
@@ -197,6 +201,17 @@ class ProductSeeder extends Seeder
             'WEP-PSU-001', 'WEP-PSU-002', 'WEP-COOL-001', 'WEP-COOL-002',
             'WEP-MON-001',
         ];
+    }
+
+    private function brandFor(string $name): string
+    {
+        foreach (['ASUS', 'AMD', 'MSI', 'ADATA', 'Kingston', 'Gigabyte', 'DeepCool', 'Armaggeddon', 'Antec', 'Infinytek', 'Lenovo', 'HP', 'Redragon', 'Logitech', 'Razer', 'Cudy', 'TP-Link', 'Epson', 'Canon', 'Genius', 'Potenzza'] as $brand) {
+            if (str_contains(strtolower($name), strtolower($brand))) {
+                return $brand;
+            }
+        }
+
+        return 'WepiComp';
     }
 
     /** @return array<string, string> */

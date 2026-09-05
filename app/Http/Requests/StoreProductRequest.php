@@ -17,9 +17,13 @@ class StoreProductRequest extends FormRequest
         return [
             'category_id' => ['required', Rule::exists('categories', 'id')->where('active', true)],
             'sku' => ['required', 'string', 'max:50', Rule::unique('products', 'sku')],
+            'brand' => ['nullable', 'string', 'max:80'],
             'nombre' => ['required', 'string', 'max:150'],
             'descripcion' => ['nullable', 'string', 'max:1000'],
             'precio' => ['required', 'numeric', 'min:0', 'max:999999.99'],
+            'discount_percent' => ['nullable', 'numeric', 'min:0', 'max:90'],
+            'promotion_starts_at' => ['nullable', 'date'],
+            'promotion_ends_at' => ['nullable', 'date', Rule::when($this->filled('promotion_starts_at'), ['after_or_equal:promotion_starts_at'])],
             'stock' => ['required', 'integer', 'min:0', 'max:999999'],
             'socket' => ['nullable', 'string', 'max:50'],
             'tipo_ram' => ['nullable', 'string', 'max:50'],

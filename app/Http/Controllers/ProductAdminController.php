@@ -8,6 +8,7 @@ use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class ProductAdminController extends Controller
@@ -84,8 +85,27 @@ class ProductAdminController extends Controller
         unset($validated['imagen'], $validated['remove_image']);
         $validated['activo'] = (bool) ($validated['activo'] ?? false);
         $validated['incluye_cooler'] = (bool) ($validated['incluye_cooler'] ?? false);
+        $validated['discount_percent'] = $validated['discount_percent'] ?? 0;
+        $validated['brand'] = $this->canonicalBrand($validated['brand'] ?? null);
         $validated['categoria'] = Category::findOrFail($validated['category_id'])->slug;
 
         return $validated;
+    }
+
+    private function canonicalBrand(?string $brand): ?string
+    {
+        $brand = trim((string) $brand);
+
+        if ($brand === '') {
+            return null;
+        }
+
+        foreach (['ASUS', 'AMD', 'MSI', 'ADATA', 'HP', 'XFX', 'EVGA', 'Cougar', 'DeepCool', 'Gigabyte', 'Kingston', 'Logitech', 'Lenovo', 'Razer', 'TP-Link'] as $knownBrand) {
+            if (strcasecmp($brand, $knownBrand) === 0) {
+                return $knownBrand;
+            }
+        }
+
+        return Str::title($brand);
     }
 }

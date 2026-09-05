@@ -99,6 +99,28 @@ class CartAndOrderFlowTest extends TestCase
         $this->assertEquals(137, $order->total);
     }
 
+    public function test_current_product_discount_is_preserved_in_cart_and_order(): void
+    {
+        $product = $this->product(['precio' => 100, 'discount_percent' => 10]);
+        $customer = User::factory()->create(['role' => User::ROLE_CUSTOMER]);
+
+        $this->actingAs($customer)
+            ->withSession(['cart' => [$product->id => 1]])
+            ->get(route('cart.index'))
+            ->assertOk()
+            ->assertSee('Oferta -10%')
+            ->assertSee('Efectivo $90.00');
+
+        $this->withSession(['cart' => [$product->id => 1]])
+            ->post(route('checkout.store'), $this->orderData())
+            ->assertSessionHasNoErrors();
+
+        $order = Order::with('items')->firstOrFail();
+        $this->assertEquals(90, $order->subtotal);
+        $this->assertEquals(105, $order->total);
+        $this->assertEquals(90, $order->items->first()->cash_unit_price);
+    }
+
     public function test_transfer_requires_and_privately_stores_receipt(): void
     {
         Storage::fake('local');

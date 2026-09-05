@@ -65,7 +65,7 @@ class CheckoutController extends Controller
                     $preparedItems->push([$product, $cartItem->cart_quantity]);
                 }
 
-                $subtotal = $preparedItems->sum(fn (array $item) => (float) $item[0]->precio * $item[1]);
+                $subtotal = $preparedItems->sum(fn (array $item) => $item[0]->cashPrice() * $item[1]);
                 $paymentMethod = $request->string('payment_method')->toString();
                 $surchargeRate = in_array($paymentMethod, ['card_demo', 'paypal_sandbox'], true)
                     ? (float) config('company.pricing.card_surcharge_percent', 17)
@@ -117,7 +117,7 @@ class CheckoutController extends Controller
                 ]);
 
                 foreach ($preparedItems as [$product, $quantity]) {
-                    $cashUnitPrice = (float) $product->precio;
+                    $cashUnitPrice = $product->cashPrice();
                     $unitPrice = round($cashUnitPrice * (1 + ($surchargeRate / 100)), 2);
                     $lineTotal = $unitPrice * $quantity;
                     $order->items()->create([
