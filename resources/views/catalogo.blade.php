@@ -59,7 +59,7 @@
                 @foreach($productos as $producto)
                     <article class="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900">
                         @if ($producto->imagen_path)
-                            <img src="{{ Storage::url($producto->imagen_path) }}" alt="{{ $producto->nombre }}" class="h-52 w-full object-cover">
+                            <img src="{{ Storage::url($producto->imagen_path) }}" alt="{{ $producto->nombre }}" class="h-52 w-full bg-white object-contain p-4" loading="lazy">
                         @else
                             <div class="flex h-52 items-center justify-center bg-gradient-to-br from-blue-600 to-indigo-900 text-white"><div class="text-center"><div class="text-5xl">◈</div><div class="mt-2 text-xs font-semibold uppercase tracking-[0.25em]">WepiComp</div></div></div>
                         @endif

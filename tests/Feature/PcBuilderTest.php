@@ -36,6 +36,28 @@ class PcBuilderTest extends TestCase
             ->assertSessionMissing('pc_builder.placa-madre');
     }
 
+    public function test_case_can_support_more_than_one_motherboard_format(): void
+    {
+        $cpu = $this->product('procesador', ['sku' => 'CPU-AM5', 'socket' => 'AM5']);
+        $board = $this->product('placa-madre', ['sku' => 'MB-MATX', 'socket' => 'AM5', 'formato' => 'Micro-ATX']);
+        $ram = $this->product('memoria-ram', ['sku' => 'RAM-DDR5']);
+        $storage = $this->product('almacenamiento', ['sku' => 'SSD-NVME']);
+        $gpu = $this->product('tarjeta-grafica', ['sku' => 'GPU-TEST']);
+        $compatible = $this->product('gabinete', ['sku' => 'CASE-MULTI', 'nombre' => 'Gabinete compatible', 'formato' => 'ATX,Micro-ATX,ITX']);
+        $incompatible = $this->product('gabinete', ['sku' => 'CASE-ATX', 'nombre' => 'Gabinete incompatible', 'formato' => 'ATX']);
+
+        $this->withSession(['pc_builder' => [
+            'procesador' => $cpu->id,
+            'placa-madre' => $board->id,
+            'memoria-ram' => $ram->id,
+            'almacenamiento' => $storage->id,
+            'tarjeta-grafica' => $gpu->id,
+        ]])->get(route('pc-builder.index', ['paso' => 6]))
+            ->assertOk()
+            ->assertSee($compatible->nombre)
+            ->assertDontSee($incompatible->nombre);
+    }
+
     public function test_complete_compatible_build_can_be_added_to_cart(): void
     {
         $products = collect([

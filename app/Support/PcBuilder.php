@@ -54,7 +54,12 @@ class PcBuilder
         }
 
         if ($slug === 'gabinete' && $format = $selected->get('placa-madre')?->formato) {
-            $query->where('formato', $format);
+            $query->where(function (Builder $query) use ($format) {
+                $query->where('formato', $format)
+                    ->orWhere('formato', 'like', $format.',%')
+                    ->orWhere('formato', 'like', '%,'.$format)
+                    ->orWhere('formato', 'like', '%,'.$format.',%');
+            });
         }
 
         if ($slug === 'fuente-poder' && $watts = $selected->get('tarjeta-grafica')?->potencia_recomendada_w) {

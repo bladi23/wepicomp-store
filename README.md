@@ -121,6 +121,10 @@ Consulta el recorrido recomendado en [docs/GUIA_DEMOSTRACION.md](docs/GUIA_DEMOS
 
 El documento se guarda en el disco público con un nombre estable y reemplaza la versión anterior.
 
+## Imágenes de productos
+
+Consulta los criterios y el procedimiento de entrega en [docs/GUIA_IMAGENES_PRODUCTOS.md](docs/GUIA_IMAGENES_PRODUCTOS.md).
+
 ## Calidad y pruebas
 
 ```bash
