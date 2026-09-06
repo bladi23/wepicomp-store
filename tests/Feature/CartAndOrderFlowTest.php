@@ -249,6 +249,52 @@ class CartAndOrderFlowTest extends TestCase
         $this->assertNotNull($message->fresh()->customer_read_at);
     }
 
+    public function test_payment_review_sends_message_status_and_tracking_to_customer(): void
+    {
+        Mail::fake();
+        $customer = User::factory()->create(['role' => User::ROLE_CUSTOMER]);
+        $employee = User::factory()->employee()->create();
+        $order = Order::create([
+            'user_id' => $customer->id,
+            'order_number' => 'WEP-REVIEW-001',
+            'status' => Order::STATUS_PENDING,
+            'subtotal' => 100,
+            'total' => 115,
+            'customer_name' => $customer->name,
+            'customer_email' => $customer->email,
+            'customer_phone' => '0999999999',
+            'delivery_address' => 'Santo Domingo',
+            'payment_method' => 'bank_transfer',
+            'payment_status' => 'pending_review',
+        ]);
+
+        $this->actingAs($employee)
+            ->patch(route('orders.payment', $order), [
+                'payment_status' => 'approved',
+                'tracking_number' => 'TRAMACO-12345',
+                'body' => 'Todo aprobado. Tu pedido llegará en 3 días.',
+                'send_email' => '1',
+            ])
+            ->assertSessionHasNoErrors();
+
+        $order->refresh();
+        $message = $order->messages()->firstOrFail();
+
+        $this->assertSame('approved', $order->payment_status);
+        $this->assertSame(Order::STATUS_CONFIRMED, $order->status);
+        $this->assertSame('TRAMACO-12345', $order->tracking_number);
+        $this->assertStringContainsString('Todo aprobado. Tu pedido llegará en 3 días.', $message->body);
+        $this->assertStringContainsString('Estado del pago: Aprobado.', $message->body);
+        $this->assertStringContainsString('Guía de Tramaco: TRAMACO-12345.', $message->body);
+        $this->assertNotNull($message->email_sent_at);
+
+        $this->actingAs($customer)
+            ->get(route('customer.orders.show', $order))
+            ->assertOk()
+            ->assertSee('Todo aprobado. Tu pedido llegará en 3 días.')
+            ->assertSee('TRAMACO-12345');
+    }
+
     private function product(array $attributes = []): Product
     {
         $category = Category::create(['name' => 'Procesadores', 'slug' => 'procesadores', 'active' => true]);
