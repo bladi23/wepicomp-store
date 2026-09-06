@@ -2,12 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Mail\BankTransferReceiptMail;
 use App\Models\Category;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -124,6 +126,7 @@ class CartAndOrderFlowTest extends TestCase
 
     public function test_transfer_requires_and_privately_stores_receipt(): void
     {
+        Mail::fake();
         Storage::fake('local');
         $product = $this->product(['precio' => 100]);
         $customer = User::factory()->create(['role' => User::ROLE_CUSTOMER]);
@@ -138,6 +141,11 @@ class CartAndOrderFlowTest extends TestCase
         $order = Order::firstOrFail();
         $this->assertSame('pending_review', $order->payment_status);
         Storage::disk('local')->assertExists($order->receipt_path);
+        Mail::assertSent(BankTransferReceiptMail::class, function (BankTransferReceiptMail $mail) use ($order): bool {
+            return $mail->hasTo(config('company.order_notifications_email'))
+                && $mail->order->is($order)
+                && count($mail->attachments()) === 1;
+        });
     }
 
     public function test_oversized_receipt_displays_a_clear_message(): void

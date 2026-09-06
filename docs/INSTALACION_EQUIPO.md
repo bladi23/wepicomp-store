@@ -184,14 +184,15 @@ vendor\bin\pint --test
 npm run build
 ```
 
-El estado esperado de esta versión es de 89 pruebas aprobadas y 324 verificaciones.
+El estado esperado de esta versión es de 89 pruebas aprobadas y 325 verificaciones.
 
 ## 10. Problemas frecuentes
 
 - **`No application encryption key has been specified`:** ejecuta `php artisan key:generate`.
 - **`Database file does not exist`:** crea `database/database.sqlite` y ejecuta `php artisan migrate --seed`.
 - **No aparecen imágenes públicas:** ejecuta `php artisan storage:link`.
-- **Aparece `validation.uploaded`:** aumenta `upload_max_filesize`, reinicia el servidor y usa un archivo menor de 5 MB.
+- **El comprobante no llega completo en Windows:** ejecuta `php --ini`, abre el `php.ini` indicado y configura `upload_tmp_dir` con una carpeta temporal existente y escribible (por ejemplo, `C:\Users\TU_USUARIO\AppData\Local\Temp`). Reinicia `composer run dev`.
+- **El archivo supera el límite:** configura `upload_max_filesize=6M`, `post_max_size=8M`, reinicia el servidor y utiliza un comprobante menor de 5 MB.
 - **No llega el correo:** utiliza `MAIL_MAILER=log` o revisa la contraseña de aplicación de Gmail.
 - **Los cambios de `.env` no se reflejan:** ejecuta `php artisan config:clear`.
 - **No se ven los estilos:** ejecuta `npm install` y `npm run build`.

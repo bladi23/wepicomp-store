@@ -3,11 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreOrderRequest;
+use App\Mail\BankTransferReceiptMail;
 use App\Models\Order;
 use App\Models\Product;
 use App\Support\Cart;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -146,9 +148,21 @@ class CheckoutController extends Controller
             throw $exception;
         }
 
+        $status = 'Pedido registrado correctamente.';
+
+        if ($order->payment_method === 'bank_transfer' && $order->receipt_path) {
+            try {
+                Mail::to(config('company.order_notifications_email'))->send(new BankTransferReceiptMail($order));
+                $status .= ' El comprobante fue enviado al correo de WEPI COMP para revisión.';
+            } catch (Throwable $exception) {
+                report($exception);
+                $status .= ' El comprobante quedó guardado de forma privada, pero el correo no pudo enviarse en este momento.';
+            }
+        }
+
         $cart->clear();
 
-        return redirect()->route('customer.orders.show', $order)->with('status', 'Pedido registrado correctamente.');
+        return redirect()->route('customer.orders.show', $order)->with('status', $status);
     }
 
     private function orderNumber(): string

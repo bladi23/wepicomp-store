@@ -6,6 +6,7 @@ return [
     'ruc' => '2300716038001',
     'slogan' => 'Transformando tu mundo con tecnología innovadora',
     'email' => 'wepicomp@hotmail.com',
+    'order_notifications_email' => env('ORDER_NOTIFICATIONS_EMAIL', env('MAIL_FROM_ADDRESS', 'wepicomp@hotmail.com')),
     'phone_display' => '099 100 4204',
     'phone_e164' => '+593991004204',
     'whatsapp' => 'https://wa.me/593991004204',
