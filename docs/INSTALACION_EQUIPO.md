@@ -145,6 +145,11 @@ Opción completa, recomendada para desarrollar:
 composer run dev
 ```
 
+En Windows este comando inicia el servidor Laravel, la cola de trabajos y Vite.
+Los registros pueden consultarse en `storage/logs/laravel.log`; Laravel Pail se
+reserva para Linux o macOS mediante `composer run dev:with-logs` porque requiere
+la extensión `pcntl`.
+
 Opción sencilla para la demostración, usando los archivos ya compilados:
 
 ```powershell

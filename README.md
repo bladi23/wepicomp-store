@@ -74,6 +74,10 @@ Para iniciar todos los servicios de desarrollo:
 composer run dev
 ```
 
+Este comando es compatible con Windows e inicia Laravel, la cola y Vite. El visor
+Laravel Pail no se incluye porque requiere la extensión `pcntl`, no disponible en
+Windows. En Linux o macOS puede usarse `composer run dev:with-logs`.
+
 También se pueden iniciar por separado:
 
 ```bash
