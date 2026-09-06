@@ -30,11 +30,9 @@
                     <dl class="mt-7 grid grid-cols-2 gap-3 text-sm">
                         <div class="rounded-xl bg-zinc-50 p-4 dark:bg-zinc-800"><dt class="text-zinc-500">Código SKU</dt><dd class="mt-1 font-semibold">{{ $product->sku }}</dd></div>
                         <div class="rounded-xl bg-zinc-50 p-4 dark:bg-zinc-800"><dt class="text-zinc-500">Categoría</dt><dd class="mt-1 font-semibold">{{ $product->category->name }}</dd></div>
-                        @if ($product->socket)<div class="rounded-xl bg-zinc-50 p-4 dark:bg-zinc-800"><dt class="text-zinc-500">Socket</dt><dd class="mt-1 font-semibold">{{ $product->socket }}</dd></div>@endif
-                        @if ($product->tipo_ram)<div class="rounded-xl bg-zinc-50 p-4 dark:bg-zinc-800"><dt class="text-zinc-500">Memoria compatible</dt><dd class="mt-1 font-semibold">{{ $product->tipo_ram }}</dd></div>@endif
-                        @if ($product->category->slug === 'procesador')<div class="rounded-xl bg-zinc-50 p-4 dark:bg-zinc-800"><dt class="text-zinc-500">Refrigeración de fábrica</dt><dd class="mt-1 font-semibold">{{ $product->incluye_cooler ? ($product->cooler_incluido ?: 'Incluida') : 'No incluida' }}</dd></div>@endif
-                        @if ($product->tipo_refrigeracion)<div class="rounded-xl bg-zinc-50 p-4 dark:bg-zinc-800"><dt class="text-zinc-500">Tipo de refrigeración</dt><dd class="mt-1 font-semibold">{{ $product->tipo_refrigeracion === 'liquida' ? 'Líquida' : 'Por aire' }}@if($product->tamano_radiador_mm) · {{ $product->tamano_radiador_mm }} mm @endif</dd></div>@endif
+                        @foreach($product->keySpecifications() as $label => $value)<div class="rounded-xl bg-zinc-50 p-4 dark:bg-zinc-800"><dt class="text-zinc-500">{{ $label }}</dt><dd class="mt-1 font-semibold">{{ $value }}</dd></div>@endforeach
                     </dl>
+                    @if($product->especificaciones_adicionales)<section class="mt-6 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-700"><h2 class="font-semibold">Características adicionales</h2><p class="mt-3 whitespace-pre-line text-sm leading-6 text-zinc-600 dark:text-zinc-300">{{ $product->especificaciones_adicionales }}</p></section>@endif
                     <form method="POST" action="{{ route('cart.store', $product) }}" class="mt-8">@csrf<button type="submit" @disabled($product->stock <= 0) @class(['w-full rounded-xl px-5 py-4 font-semibold text-white transition', 'bg-blue-600 hover:bg-blue-700' => $product->stock > 0, 'cursor-not-allowed bg-zinc-400' => $product->stock <= 0])>{{ $product->stock > 0 ? 'Añadir al carrito' : 'Producto agotado' }}</button></form>
                 </div>
             </div>

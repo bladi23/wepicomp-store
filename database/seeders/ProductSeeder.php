@@ -68,9 +68,9 @@ class ProductSeeder extends Seeder
             'procesador' => [
                 'name' => 'Procesador', 'description' => 'Procesadores para equipos de escritorio.',
                 'products' => [
-                    ['sku' => 'AMD/5-5600GT', 'nombre' => 'AMD Ryzen 5 5600GT con gráficos integrados', 'description' => 'Procesador para socket AM4 con gráficos integrados. Incluye cooler AMD Wraith Stealth.', 'precio' => 234, 'stock' => 9, 'socket' => 'AM4', 'tipo_ram' => 'DDR4', 'incluye_cooler' => true, 'cooler_incluido' => 'AMD Wraith Stealth'],
-                    ['sku' => 'AMD/5-8600G', 'nombre' => 'AMD Ryzen 5 8600G con gráficos integrados', 'description' => 'Procesador para socket AM5 con gráficos integrados. Incluye cooler AMD Wraith Stealth.', 'precio' => 258, 'stock' => 6, 'socket' => 'AM5', 'tipo_ram' => 'DDR5', 'incluye_cooler' => true, 'cooler_incluido' => 'AMD Wraith Stealth'],
-                    ['sku' => 'AMD/9-7900X', 'nombre' => 'AMD Ryzen 9 7900X', 'description' => 'Procesador para socket AM5 con gráficos integrados. No incluye cooler.', 'precio' => 509, 'stock' => 3, 'socket' => 'AM5', 'tipo_ram' => 'DDR5'],
+                    ['sku' => 'AMD/5-5600GT', 'nombre' => 'AMD Ryzen 5 5600GT con gráficos integrados', 'description' => 'Procesador para socket AM4 con gráficos integrados. Incluye cooler AMD Wraith Stealth.', 'precio' => 234, 'stock' => 9, 'socket' => 'AM4', 'tipo_ram' => 'DDR4', 'nucleos' => 6, 'frecuencia_base_ghz' => 3.60, 'graficos_integrados' => true, 'incluye_cooler' => true, 'cooler_incluido' => 'AMD Wraith Stealth'],
+                    ['sku' => 'AMD/5-8600G', 'nombre' => 'AMD Ryzen 5 8600G con gráficos integrados', 'description' => 'Procesador para socket AM5 con gráficos integrados. Incluye cooler AMD Wraith Stealth.', 'precio' => 258, 'stock' => 6, 'socket' => 'AM5', 'tipo_ram' => 'DDR5', 'nucleos' => 6, 'frecuencia_base_ghz' => 4.30, 'graficos_integrados' => true, 'incluye_cooler' => true, 'cooler_incluido' => 'AMD Wraith Stealth'],
+                    ['sku' => 'AMD/9-7900X', 'nombre' => 'AMD Ryzen 9 7900X', 'description' => 'Procesador para socket AM5 con gráficos integrados. No incluye cooler.', 'precio' => 509, 'stock' => 3, 'socket' => 'AM5', 'tipo_ram' => 'DDR5', 'nucleos' => 12, 'frecuencia_base_ghz' => 4.70, 'graficos_integrados' => true],
                 ],
             ],
             'placa-madre' => [
@@ -84,25 +84,25 @@ class ProductSeeder extends Seeder
             'memoria-ram' => [
                 'name' => 'Memoria RAM', 'description' => 'Memoria DIMM para equipos de escritorio.',
                 'products' => [
-                    ['sku' => 'AD4U320016G22-SGN', 'nombre' => 'ADATA DDR4 16GB 3200MHz CL22', 'description' => 'Módulo DIMM DDR4 de 16GB para escritorio.', 'precio' => 188, 'stock' => 8, 'tipo_ram' => 'DDR4', 'ram_module_capacity_gb' => 16],
-                    ['sku' => 'KF432C16BB/8', 'nombre' => 'Kingston Fury Beast DDR4 8GB 3200MHz', 'description' => 'Módulo DIMM DDR4 de 8GB para escritorio.', 'precio' => 123, 'stock' => 3, 'tipo_ram' => 'DDR4', 'ram_module_capacity_gb' => 8],
-                    ['sku' => 'AX5U5600C4616G-SLABRBK', 'nombre' => 'ADATA XPG Lancer Blade RGB DDR5 16GB 5600MHz', 'description' => 'Módulo DIMM DDR5 de 16GB, CL46, color negro.', 'precio' => 334, 'stock' => 10, 'tipo_ram' => 'DDR5', 'ram_module_capacity_gb' => 16],
+                    ['sku' => 'AD4U320016G22-SGN', 'nombre' => 'ADATA DDR4 16GB 3200MHz CL22', 'description' => 'Módulo DIMM DDR4 de 16GB para escritorio.', 'precio' => 188, 'stock' => 8, 'tipo_ram' => 'DDR4', 'ram_module_capacity_gb' => 16, 'frecuencia_mhz' => 3200],
+                    ['sku' => 'KF432C16BB/8', 'nombre' => 'Kingston Fury Beast DDR4 8GB 3200MHz', 'description' => 'Módulo DIMM DDR4 de 8GB para escritorio.', 'precio' => 123, 'stock' => 3, 'tipo_ram' => 'DDR4', 'ram_module_capacity_gb' => 8, 'frecuencia_mhz' => 3200],
+                    ['sku' => 'AX5U5600C4616G-SLABRBK', 'nombre' => 'ADATA XPG Lancer Blade RGB DDR5 16GB 5600MHz', 'description' => 'Módulo DIMM DDR5 de 16GB, CL46, color negro.', 'precio' => 334, 'stock' => 10, 'tipo_ram' => 'DDR5', 'ram_module_capacity_gb' => 16, 'frecuencia_mhz' => 5600],
                 ],
             ],
             'almacenamiento' => [
                 'name' => 'Almacenamiento', 'description' => 'Unidades SSD SATA y NVMe.',
                 'products' => [
-                    ['sku' => 'SNV3S/500G', 'nombre' => 'SSD Kingston NV3 500GB NVMe', 'description' => 'PCIe 4.0 NVMe M.2, lectura de hasta 5000 MB/s.', 'precio' => 158, 'stock' => 10],
-                    ['sku' => 'SPATIUM S270/480GB', 'nombre' => 'SSD MSI Spatium S270 480GB SATA', 'description' => 'Unidad SSD SATA de 480GB.', 'precio' => 106, 'stock' => 10],
-                    ['sku' => 'SNV3S/1000G', 'nombre' => 'SSD Kingston NV3 1TB NVMe', 'description' => 'PCIe 4.0 NVMe M.2, lectura de hasta 6000 MB/s.', 'precio' => 222, 'stock' => 4],
+                    ['sku' => 'SNV3S/500G', 'nombre' => 'SSD Kingston NV3 500GB NVMe', 'description' => 'PCIe 4.0 NVMe M.2, lectura de hasta 5000 MB/s.', 'precio' => 158, 'stock' => 10, 'tipo_almacenamiento' => 'SSD', 'capacidad_gb' => 500, 'interfaz' => 'M.2 NVMe PCIe 4.0'],
+                    ['sku' => 'SPATIUM S270/480GB', 'nombre' => 'SSD MSI Spatium S270 480GB SATA', 'description' => 'Unidad SSD SATA de 480GB.', 'precio' => 106, 'stock' => 10, 'tipo_almacenamiento' => 'SSD', 'capacidad_gb' => 480, 'interfaz' => 'SATA III'],
+                    ['sku' => 'SNV3S/1000G', 'nombre' => 'SSD Kingston NV3 1TB NVMe', 'description' => 'PCIe 4.0 NVMe M.2, lectura de hasta 6000 MB/s.', 'precio' => 222, 'stock' => 4, 'tipo_almacenamiento' => 'SSD', 'capacidad_gb' => 1000, 'interfaz' => 'M.2 NVMe PCIe 4.0'],
                 ],
             ],
             'tarjeta-grafica' => [
                 'name' => 'Tarjeta Gráfica', 'description' => 'Tarjetas gráficas dedicadas para juegos y creación.',
                 'products' => [
-                    ['sku' => 'DUAL-RTX3050-O6G', 'nombre' => 'ASUS Dual GeForce RTX 3050 OC 6GB', 'description' => 'Dos ventiladores, memoria GDDR6 y PCIe 4.0.', 'precio' => 350, 'discount_percent' => 8, 'stock' => 4, 'potencia_recomendada_w' => 550],
-                    ['sku' => 'GV-N5060WF2MAX OC-8GD', 'nombre' => 'Gigabyte GeForce RTX 5060 Windforce MAX OC 8GB', 'description' => 'Dos ventiladores, memoria GDDR7 y PCIe 5.0.', 'precio' => 580, 'stock' => 3, 'potencia_recomendada_w' => 650],
-                    ['sku' => 'TUF-RTX5080-O16G-GAMING', 'nombre' => 'ASUS TUF Gaming GeForce RTX 5080 OC 16GB', 'description' => 'Tres ventiladores, memoria GDDR7 y PCIe 5.0.', 'precio' => 2427, 'stock' => 1, 'potencia_recomendada_w' => 850],
+                    ['sku' => 'DUAL-RTX3050-O6G', 'nombre' => 'ASUS Dual GeForce RTX 3050 OC 6GB', 'description' => 'Dos ventiladores, memoria GDDR6 y PCIe 4.0.', 'precio' => 350, 'discount_percent' => 8, 'stock' => 4, 'potencia_recomendada_w' => 550, 'vram_gb' => 6],
+                    ['sku' => 'GV-N5060WF2MAX OC-8GD', 'nombre' => 'Gigabyte GeForce RTX 5060 Windforce MAX OC 8GB', 'description' => 'Dos ventiladores, memoria GDDR7 y PCIe 5.0.', 'precio' => 580, 'stock' => 3, 'potencia_recomendada_w' => 650, 'vram_gb' => 8],
+                    ['sku' => 'TUF-RTX5080-O16G-GAMING', 'nombre' => 'ASUS TUF Gaming GeForce RTX 5080 OC 16GB', 'description' => 'Tres ventiladores, memoria GDDR7 y PCIe 5.0.', 'precio' => 2427, 'stock' => 1, 'potencia_recomendada_w' => 850, 'vram_gb' => 16],
                 ],
             ],
             'gabinete' => [
@@ -115,8 +115,8 @@ class ProductSeeder extends Seeder
             'fuente-poder' => [
                 'name' => 'Fuente de Poder', 'description' => 'Fuentes certificadas para distintas exigencias de potencia.',
                 'products' => [
-                    ['sku' => 'GP-P650G PG5', 'nombre' => 'Gigabyte P650G PG5 650W 80 Plus Gold', 'description' => 'Fuente de 650W con certificación 80 Plus Gold y conector PCIe 5.1.', 'precio' => 77, 'stock' => 6, 'potencia_w' => 650],
-                    ['sku' => 'GP-UD850GM PG5 ICE', 'nombre' => 'Gigabyte UD850GM PG5 ICE 850W 80 Plus Gold', 'description' => 'Fuente modular blanca de 850W con conector PCIe 5.1.', 'precio' => 129, 'stock' => 3, 'potencia_w' => 850],
+                    ['sku' => 'GP-P650G PG5', 'nombre' => 'Gigabyte P650G PG5 650W 80 Plus Gold', 'description' => 'Fuente de 650W con certificación 80 Plus Gold y conector PCIe 5.1.', 'precio' => 77, 'stock' => 6, 'potencia_w' => 650, 'certificacion_fuente' => '80 PLUS Gold', 'modularidad_fuente' => 'No modular'],
+                    ['sku' => 'GP-UD850GM PG5 ICE', 'nombre' => 'Gigabyte UD850GM PG5 ICE 850W 80 Plus Gold', 'description' => 'Fuente modular blanca de 850W con conector PCIe 5.1.', 'precio' => 129, 'stock' => 3, 'potencia_w' => 850, 'certificacion_fuente' => '80 PLUS Gold', 'modularidad_fuente' => 'Modular'],
                 ],
             ],
             'refrigeracion' => [
@@ -129,8 +129,8 @@ class ProductSeeder extends Seeder
             'monitor' => [
                 'name' => 'Monitor', 'description' => 'Monitores para oficina y gaming.',
                 'products' => [
-                    ['sku' => 'INF20VBK', 'nombre' => 'Monitor Infinytek INF20VBK 19.5 pulgadas', 'description' => 'Panel LED TN Full HD, 75Hz, HDMI y VGA.', 'precio' => 105, 'stock' => 7],
-                    ['sku' => '20VM0-GS27FABT-2SAR', 'nombre' => 'Monitor Gigabyte GS27FA 27 pulgadas 180Hz', 'description' => 'Panel IPS Full HD, 1ms, HDMI y DisplayPort.', 'precio' => 280, 'stock' => 2],
+                    ['sku' => 'INF20VBK', 'nombre' => 'Monitor Infinytek INF20VBK 19.5 pulgadas', 'description' => 'Panel LED TN Full HD, 75Hz, HDMI y VGA.', 'precio' => 105, 'stock' => 7, 'pantalla_pulgadas' => 19.5, 'resolucion' => '1920 × 1080 (Full HD)', 'frecuencia_monitor_hz' => 75],
+                    ['sku' => '20VM0-GS27FABT-2SAR', 'nombre' => 'Monitor Gigabyte GS27FA 27 pulgadas 180Hz', 'description' => 'Panel IPS Full HD, 1ms, HDMI y DisplayPort.', 'precio' => 280, 'stock' => 2, 'pantalla_pulgadas' => 27, 'resolucion' => '1920 × 1080 (Full HD)', 'frecuencia_monitor_hz' => 180],
                 ],
             ],
             'laptop' => [

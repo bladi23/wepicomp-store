@@ -84,10 +84,51 @@ class ProductAdminController extends Controller
     {
         unset($validated['imagen'], $validated['remove_image']);
         $validated['activo'] = (bool) ($validated['activo'] ?? false);
-        $validated['incluye_cooler'] = (bool) ($validated['incluye_cooler'] ?? false);
         $validated['discount_percent'] = $validated['discount_percent'] ?? 0;
         $validated['brand'] = $this->canonicalBrand($validated['brand'] ?? null);
-        $validated['categoria'] = Category::findOrFail($validated['category_id'])->slug;
+        $categorySlug = Category::findOrFail($validated['category_id'])->slug;
+        $validated['categoria'] = $categorySlug;
+
+        $technicalFields = [
+            'socket', 'tipo_ram', 'ram_slots', 'ram_max_capacity_gb', 'ram_module_capacity_gb',
+            'formato', 'potencia_w', 'certificacion_fuente', 'modularidad_fuente',
+            'potencia_recomendada_w', 'incluye_cooler', 'cooler_incluido',
+            'tipo_refrigeracion', 'tamano_radiador_mm', 'capacidad_gb',
+            'tipo_almacenamiento', 'interfaz', 'frecuencia_mhz', 'nucleos',
+            'frecuencia_base_ghz', 'graficos_integrados', 'vram_gb',
+            'pantalla_pulgadas', 'resolucion', 'frecuencia_monitor_hz',
+        ];
+        $allowedFields = match ($categorySlug) {
+            'procesador' => ['socket', 'tipo_ram', 'incluye_cooler', 'cooler_incluido', 'nucleos', 'frecuencia_base_ghz', 'graficos_integrados'],
+            'placa-madre' => ['socket', 'tipo_ram', 'ram_slots', 'ram_max_capacity_gb', 'formato'],
+            'memoria-ram' => ['tipo_ram', 'ram_module_capacity_gb', 'frecuencia_mhz'],
+            'almacenamiento' => ['capacidad_gb', 'tipo_almacenamiento', 'interfaz'],
+            'tarjeta-grafica' => ['potencia_recomendada_w', 'vram_gb'],
+            'gabinete' => ['formato'],
+            'fuente-poder' => ['potencia_w', 'certificacion_fuente', 'modularidad_fuente'],
+            'refrigeracion' => ['socket', 'tipo_refrigeracion', 'tamano_radiador_mm'],
+            'monitor' => ['pantalla_pulgadas', 'resolucion', 'frecuencia_monitor_hz'],
+            default => [],
+        };
+
+        foreach ($technicalFields as $field) {
+            if (! in_array($field, $allowedFields, true)) {
+                $validated[$field] = in_array($field, ['incluye_cooler', 'graficos_integrados'], true) ? false : null;
+            }
+        }
+
+        if ($categorySlug === 'procesador') {
+            $validated['incluye_cooler'] = (bool) ($validated['incluye_cooler'] ?? false);
+            $validated['graficos_integrados'] = (bool) ($validated['graficos_integrados'] ?? false);
+
+            if (! $validated['incluye_cooler']) {
+                $validated['cooler_incluido'] = null;
+            }
+        }
+
+        if ($categorySlug === 'refrigeracion' && ($validated['tipo_refrigeracion'] ?? null) !== 'liquida') {
+            $validated['tamano_radiador_mm'] = null;
+        }
 
         return $validated;
     }

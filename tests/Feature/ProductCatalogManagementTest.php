@@ -165,6 +165,76 @@ class ProductCatalogManagementTest extends TestCase
         $this->assertEquals(539.91, $product->cashPrice());
     }
 
+    public function test_power_supply_requires_its_important_specs_and_discards_unrelated_data(): void
+    {
+        $category = Category::create(['name' => 'Fuentes de poder', 'slug' => 'fuente-poder', 'active' => true]);
+        $employee = User::factory()->employee()->create();
+
+        $this->actingAs($employee)->post(route('products.store'), [
+            'category_id' => $category->id,
+            'sku' => 'PSU-INCOMPLETE',
+            'nombre' => 'Fuente incompleta',
+            'precio' => 100,
+            'stock' => 2,
+            'activo' => 1,
+        ])->assertSessionHasErrors(['potencia_w', 'certificacion_fuente', 'modularidad_fuente']);
+
+        $this->post(route('products.store'), [
+            'category_id' => $category->id,
+            'sku' => 'PSU-650-GOLD',
+            'nombre' => 'Fuente Gigabyte 650W Gold',
+            'precio' => 115,
+            'stock' => 5,
+            'potencia_w' => 650,
+            'certificacion_fuente' => '80 PLUS Gold',
+            'modularidad_fuente' => 'Modular',
+            'socket' => 'AM5',
+            'tipo_ram' => 'DDR5',
+            'activo' => 1,
+        ])->assertRedirect(route('products.index'))->assertSessionHasNoErrors();
+
+        $product = Product::where('sku', 'PSU-650-GOLD')->firstOrFail();
+        $this->assertSame(650, $product->potencia_w);
+        $this->assertSame('80 PLUS Gold', $product->certificacion_fuente);
+        $this->assertSame('Modular', $product->modularidad_fuente);
+        $this->assertNull($product->socket);
+        $this->assertNull($product->tipo_ram);
+    }
+
+    public function test_product_form_has_dynamic_controls_for_each_category(): void
+    {
+        Category::create(['name' => 'Fuentes de poder', 'slug' => 'fuente-poder', 'active' => true]);
+        Category::create(['name' => 'Memorias RAM', 'slug' => 'memoria-ram', 'active' => true]);
+
+        $this->actingAs(User::factory()->employee()->create())
+            ->get(route('products.create'))
+            ->assertOk()
+            ->assertSee('data-category-slug="fuente-poder"', false)
+            ->assertSee('data-product-field="fuente-poder"', false)
+            ->assertSee('Certificación de eficiencia')
+            ->assertSee('Capacidad por módulo');
+    }
+
+    public function test_customer_sees_power_supply_key_specifications(): void
+    {
+        $category = Category::create(['name' => 'Fuentes de poder', 'slug' => 'fuente-poder', 'active' => true]);
+        $product = $this->product($category, [
+            'sku' => 'PSU-DETAIL',
+            'nombre' => 'Fuente profesional',
+            'potencia_w' => 850,
+            'certificacion_fuente' => '80 PLUS Gold',
+            'modularidad_fuente' => 'Modular',
+            'especificaciones_adicionales' => 'Ventilador silencioso de 140 mm.',
+        ]);
+
+        $this->get(route('catalogo.show', $product))
+            ->assertOk()
+            ->assertSee('850 W')
+            ->assertSee('80 PLUS Gold')
+            ->assertSee('Modular')
+            ->assertSee('Ventilador silencioso de 140 mm.');
+    }
+
     public function test_product_validation_rejects_duplicate_sku_and_negative_values(): void
     {
         $category = Category::create(['name' => 'Procesadores', 'slug' => 'procesadores', 'active' => true]);

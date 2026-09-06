@@ -80,6 +80,10 @@
                                         @if ($product->tipo_ram)<span class="rounded bg-zinc-100 px-2 py-1 dark:bg-zinc-800">{{ $product->tipo_ram }}</span>@endif
                                         @if ($product->formato)<span class="rounded bg-zinc-100 px-2 py-1 dark:bg-zinc-800">{{ $product->formato }}</span>@endif
                                         @if ($product->potencia_w)<span class="rounded bg-zinc-100 px-2 py-1 dark:bg-zinc-800">{{ $product->potencia_w }} W</span>@endif
+                                        @if ($product->certificacion_fuente)<span class="rounded bg-amber-50 px-2 py-1 font-medium text-amber-700">{{ $product->certificacion_fuente }}</span>@endif
+                                        @if ($product->capacidad_gb)<span class="rounded bg-zinc-100 px-2 py-1 dark:bg-zinc-800">{{ $product->capacidad_gb }} GB {{ $product->tipo_almacenamiento }}</span>@endif
+                                        @if ($product->vram_gb)<span class="rounded bg-zinc-100 px-2 py-1 dark:bg-zinc-800">{{ $product->vram_gb }} GB VRAM</span>@endif
+                                        @if ($product->pantalla_pulgadas)<span class="rounded bg-zinc-100 px-2 py-1 dark:bg-zinc-800">{{ $product->pantalla_pulgadas }}″ · {{ $product->frecuencia_monitor_hz }} Hz</span>@endif
                                         @if ($product->tipo_refrigeracion)
                                             <span class="rounded bg-blue-50 px-2 py-1 font-medium text-blue-700">
                                                 {{ $product->tipo_refrigeracion === 'liquida' ? 'Líquida' : 'Por aire' }}

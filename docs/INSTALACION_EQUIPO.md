@@ -184,7 +184,7 @@ vendor\bin\pint --test
 npm run build
 ```
 
-El estado esperado de esta versión es de 90 pruebas aprobadas y 336 verificaciones.
+El estado esperado de esta versión es de 93 pruebas aprobadas y 358 verificaciones.
 
 ## 10. Problemas frecuentes
 

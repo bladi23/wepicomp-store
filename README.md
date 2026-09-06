@@ -11,6 +11,7 @@ Aplicación web de comercio electrónico para consultar componentes tecnológico
 - Roles de administrador, empleado y cliente.
 - Gestión de empleados y registro de accesos.
 - CRUD de categorías y productos con imágenes, SKU, precio y stock.
+- Formulario de producto dinámico: solicita y valida únicamente las especificaciones correspondientes a su categoría.
 - Catálogo público con búsqueda, filtros, ordenamiento y paginación.
 - Ficha individual de producto.
 - Constructor **Arma tu PC** con reglas de compatibilidad.
@@ -138,6 +139,10 @@ El documento se guarda en el disco público con un nombre estable y reemplaza la
 ## Imágenes de productos
 
 Consulta los criterios y el procedimiento de entrega en [docs/GUIA_IMAGENES_PRODUCTOS.md](docs/GUIA_IMAGENES_PRODUCTOS.md). La lista exacta de los 38 productos seleccionados está en [docs/LISTA_IMAGENES_PRODUCTOS.md](docs/LISTA_IMAGENES_PRODUCTOS.md).
+
+## Especificaciones técnicas por categoría
+
+Al crear o editar un producto, el formulario oculta los datos que no corresponden y exige únicamente los necesarios para informar al cliente o comprobar compatibilidad en **Arma tu PC**. Por ejemplo, una fuente solicita potencia, certificación 80 PLUS y modularidad; una placa madre solicita socket, DDR, cantidad de slots, RAM máxima y formato. El campo **Detalles adicionales** queda disponible para características comerciales que no intervienen en la compatibilidad.
 
 ## Precios, envíos y pagos de demostración
 
