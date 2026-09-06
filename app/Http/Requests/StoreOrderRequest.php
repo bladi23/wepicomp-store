@@ -43,7 +43,7 @@ class StoreOrderRequest extends FormRequest
         return [
             'identification_number.digits_between' => 'La cédula o RUC debe tener entre 10 y 13 dígitos.',
             'receipt.required' => 'Sube el comprobante del depósito o transferencia.',
-            'receipt.uploaded' => 'No se pudo cargar el comprobante. Verifica que el archivo pese máximo 5 MB e inténtalo nuevamente.',
+            'receipt.uploaded' => 'El comprobante no llegó completo al servidor. Guárdalo primero en Descargas o Escritorio, vuelve a seleccionarlo e inténtalo nuevamente.',
             'receipt.mimes' => 'El comprobante debe ser JPG, PNG o PDF.',
             'receipt.max' => 'El comprobante no puede pesar más de 5 MB.',
             'terms.accepted' => 'Debes aceptar los términos para registrar el pedido.',
