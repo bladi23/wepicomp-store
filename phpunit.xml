@@ -27,6 +27,9 @@
         <env name="DB_DATABASE" value=":memory:"/>
         <env name="DB_URL" value=""/>
         <env name="MAIL_MAILER" value="array"/>
+        <env name="MAIL_FROM_ADDRESS" value="tests@wepicomp.example" force="true"/>
+        <env name="MAIL_FROM_NAME" value="WepiComp Tests" force="true"/>
+        <env name="ORDER_NOTIFICATIONS_EMAIL" value="orders@wepicomp.example" force="true"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="PULSE_ENABLED" value="false"/>
