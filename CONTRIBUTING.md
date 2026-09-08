@@ -10,6 +10,17 @@ Este repositorio usa un flujo de ramas sencillo para que cada cambio pueda revis
 
 No se recomienda desarrollar directamente en `main`. Cada rama de trabajo debe partir de `develop` y regresar mediante un pull request.
 
+## Trazabilidad obligatoria
+
+1. Registrar la necesidad en un issue con un ID `RF-nnn` o `RNF-nnn`.
+2. Crear una rama vinculada al issue.
+3. Relacionar el código y las pruebas en `docs/trazabilidad.json` cuando corresponda.
+4. Incluir el ID y `Closes #número` en el pull request.
+5. Fusionar únicamente con GitHub Actions aprobado.
+6. Actualizar `CHANGELOG.md` cuando el cambio sea visible en una versión.
+
+La matriz legible está en `docs/MATRIZ_TRAZABILIDAD.md`; su fuente estructurada se valida automáticamente durante las pruebas.
+
 ## Flujo recomendado
 
 ```bash

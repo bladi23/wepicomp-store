@@ -44,6 +44,9 @@ jobs:
       - name: Install Node Dependencies
         run: npm ci
 
+      - name: Audit Node Dependencies
+        run: npm audit --omit=dev
+
       - name: Add Flux Credentials Loaded From ENV
         run: composer config http-basic.composer.fluxui.dev "${{ secrets.FLUX_USERNAME }}" "${{ secrets.FLUX_LICENSE_KEY }}"
 
@@ -52,6 +55,9 @@ jobs:
 
       - name: Validate Composer Configuration
         run: composer validate --strict
+
+      - name: Audit PHP Dependencies
+        run: composer audit --locked --no-interaction
 
       - name: Copy Environment File
         run: cp .env.example .env
