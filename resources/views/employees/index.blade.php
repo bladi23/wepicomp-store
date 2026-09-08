@@ -56,7 +56,9 @@
                                     <td class="px-5 py-4">
                                         <div class="font-medium text-zinc-900 dark:text-white">{{ $employee->name }}</div>
                                         <div class="text-xs text-zinc-500">{{ $employee->employee_code ? $employee->employee_code.' · ' : '' }}{{ $employee->email }}</div>
-                                        <div class="mt-1 text-xs text-blue-600 dark:text-blue-400">{{ $employee->isAdmin() ? 'Administrador' : 'Empleado' }}</div>
+                                        <div class="mt-1 text-xs text-blue-600 dark:text-blue-400">
+                                            {{ $employee->isAdmin() ? 'Administrador' : ($employee->isEmployee() ? 'Empleado' : 'Cliente') }}
+                                        </div>
                                     </td>
                                     <td class="px-5 py-4">
                                         <span @class([
