@@ -2,15 +2,16 @@
 
 namespace App\Providers;
 
-/* @chisel-registration */
 use App\Actions\Fortify\CreateNewUser;
-/* @end-chisel-registration */
 use App\Actions\Fortify\ResetUserPassword;
+use App\Models\User;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Fortify;
 
 class FortifyServiceProvider extends ServiceProvider
@@ -31,6 +32,22 @@ class FortifyServiceProvider extends ServiceProvider
         $this->configureActions();
         $this->configureViews();
         $this->configureRateLimiting();
+
+        Fortify::authenticateUsing(function (Request $request): ?User {
+            $user = User::where('email', (string) $request->string('email')->lower())->first();
+
+            if (! $user || ! Hash::check((string) $request->string('password'), $user->password)) {
+                return null;
+            }
+
+            if (! $user->is_active) {
+                throw ValidationException::withMessages([
+                    Fortify::username() => 'Tu cuenta está desactivada. Comunícate con un administrador.',
+                ]);
+            }
+
+            return $user;
+        });
     }
 
     /**
@@ -39,9 +56,7 @@ class FortifyServiceProvider extends ServiceProvider
     private function configureActions(): void
     {
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
-        /* @chisel-registration */
         Fortify::createUsersUsing(CreateNewUser::class);
-        /* @end-chisel-registration */
     }
 
     /**
@@ -49,19 +64,23 @@ class FortifyServiceProvider extends ServiceProvider
      */
     private function configureViews(): void
     {
-        Fortify::loginView(fn () => view('livewire.auth.login'));
-        /* @chisel-email-verification */
+        Fortify::loginView(function (Request $request) {
+            if ($request->boolean('checkout')) {
+                $request->session()->put('checkout_after_auth', true);
+            }
+
+            return view('livewire.auth.login');
+        });
         Fortify::verifyEmailView(fn () => view('livewire.auth.verify-email'));
-        /* @end-chisel-email-verification */
-        /* @chisel-2fa */
         Fortify::twoFactorChallengeView(fn () => view('livewire.auth.two-factor-challenge'));
-        /* @end-chisel-2fa */
-        /* @chisel-password-confirmation */
         Fortify::confirmPasswordView(fn () => view('livewire.auth.confirm-password'));
-        /* @end-chisel-password-confirmation */
-        /* @chisel-registration */
-        Fortify::registerView(fn () => view('livewire.auth.register'));
-        /* @end-chisel-registration */
+        Fortify::registerView(function (Request $request) {
+            if ($request->boolean('checkout')) {
+                $request->session()->put('checkout_after_auth', true);
+            }
+
+            return view('livewire.auth.register');
+        });
         Fortify::resetPasswordView(fn () => view('livewire.auth.reset-password'));
         Fortify::requestPasswordResetLinkView(fn () => view('livewire.auth.forgot-password'));
     }
@@ -81,7 +100,6 @@ class FortifyServiceProvider extends ServiceProvider
             return Limit::perMinute(5)->by($throttleKey);
         });
 
-        /* @chisel-passkeys */
         RateLimiter::for('passkeys', function (Request $request) {
             $credentialId = $request->input('credential.id');
 
@@ -89,6 +107,5 @@ class FortifyServiceProvider extends ServiceProvider
                 ($credentialId ?: $request->session()->getId()).'|'.$request->ip(),
             );
         });
-        /* @end-chisel-passkeys */
     }
 }

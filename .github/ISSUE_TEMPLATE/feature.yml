@@ -1,0 +1,35 @@
+name: Requisito o mejora
+description: Registrar una nueva necesidad funcional o no funcional
+title: "[REQ]: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: requirement
+    attributes:
+      label: Identificador del requisito
+      description: Usa el siguiente identificador disponible, por ejemplo RF-014 o RNF-005.
+      placeholder: RF-014
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: Necesidad
+      description: Describe quién necesita qué y para qué.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criterios de aceptación
+      description: Escribe condiciones concretas y verificables.
+      placeholder: "- [ ] Condición verificable"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidencia esperada
+      description: Indica pruebas, capturas o documentos necesarios.
+    validations:
+      required: true

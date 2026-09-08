@@ -4,6 +4,7 @@ namespace Tests\Feature\Auth;
 
 use App\Models\User;
 use Illuminate\Auth\Events\Verified;
+use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\URL;
@@ -28,6 +29,18 @@ class EmailVerificationTest extends TestCase
         $response = $this->actingAs($user)->get(route('verification.notice'));
 
         $response->assertOk();
+    }
+
+    public function test_verification_email_uses_wepicomp_branding_in_spanish(): void
+    {
+        $user = User::factory()->unverified()->create(['name' => 'Cliente WepiComp']);
+
+        $message = (new VerifyEmail)->toMail($user);
+
+        $this->assertSame('Confirma tu cuenta en WepiComp Store', $message->subject);
+        $this->assertSame('¡Hola, Cliente WepiComp!', $message->greeting);
+        $this->assertSame('Verificar mi correo', $message->actionText);
+        $this->assertSame('Equipo WepiComp', $message->salutation);
     }
 
     public function test_email_can_be_verified(): void

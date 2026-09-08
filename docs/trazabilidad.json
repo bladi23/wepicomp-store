@@ -1,0 +1,121 @@
+[
+    {
+        "id": "RF-001",
+        "nombre": "Identidad e información corporativa",
+        "estado": "Verificado",
+        "implementacion": ["app/Http/Controllers/ProductController.php", "resources/views/home.blade.php", "resources/views/components/store-footer.blade.php"],
+        "pruebas": ["tests/Feature/ProductCatalogManagementTest.php"]
+    },
+    {
+        "id": "RF-002",
+        "nombre": "Registro, autenticación y verificación de correo",
+        "estado": "Verificado",
+        "implementacion": ["app/Actions/Fortify/CreateNewUser.php", "app/Providers/FortifyServiceProvider.php", "resources/views/livewire/auth/register.blade.php"],
+        "pruebas": ["tests/Feature/Auth/RegistrationTest.php", "tests/Feature/Auth/AuthenticationTest.php", "tests/Feature/Auth/EmailVerificationTest.php"]
+    },
+    {
+        "id": "RF-003",
+        "nombre": "Roles, empleados y registro de accesos",
+        "estado": "Verificado",
+        "implementacion": ["app/Http/Controllers/EmployeeController.php", "app/Models/AccessLog.php", "app/Http/Middleware/EnsureUserIsStaff.php", "app/Http/Middleware/EnsureUserIsAdmin.php"],
+        "pruebas": ["tests/Feature/EmployeeAccessControlTest.php", "tests/Feature/CreateAdminCommandTest.php"]
+    },
+    {
+        "id": "RF-004",
+        "nombre": "Catálogo y CRUD de productos y categorías",
+        "estado": "Verificado",
+        "implementacion": ["app/Http/Controllers/ProductController.php", "app/Http/Controllers/ProductAdminController.php", "app/Http/Controllers/CategoryController.php", "app/Models/Product.php", "app/Models/Category.php"],
+        "pruebas": ["tests/Feature/ProductCatalogManagementTest.php", "tests/Feature/ProductSeederTest.php"]
+    },
+    {
+        "id": "RF-005",
+        "nombre": "Especificaciones técnicas según categoría",
+        "estado": "Verificado",
+        "implementacion": ["app/Http/Requests/StoreProductRequest.php", "app/Http/Requests/UpdateProductRequest.php", "resources/views/products/_form.blade.php", "database/migrations/2026_09_05_000003_add_category_specs_to_products.php"],
+        "pruebas": ["tests/Feature/ProductCatalogManagementTest.php"]
+    },
+    {
+        "id": "RF-006",
+        "nombre": "Configurador Arma tu PC y compatibilidad",
+        "estado": "Verificado",
+        "implementacion": ["app/Support/PcBuilder.php", "app/Http/Controllers/PcBuilderController.php", "resources/views/pc-builder/index.blade.php"],
+        "pruebas": ["tests/Feature/PcBuilderTest.php"]
+    },
+    {
+        "id": "RF-007",
+        "nombre": "Carrito y control de cantidades y stock",
+        "estado": "Verificado",
+        "implementacion": ["app/Support/Cart.php", "app/Http/Controllers/CartController.php", "resources/views/cart/index.blade.php"],
+        "pruebas": ["tests/Feature/CartAndOrderFlowTest.php"]
+    },
+    {
+        "id": "RF-008",
+        "nombre": "Checkout, precios, métodos de pago y envío",
+        "estado": "Verificado",
+        "implementacion": ["app/Http/Controllers/CheckoutController.php", "app/Http/Requests/StoreOrderRequest.php", "app/Models/Order.php", "resources/views/checkout/create.blade.php"],
+        "pruebas": ["tests/Feature/CartAndOrderFlowTest.php"]
+    },
+    {
+        "id": "RF-009",
+        "nombre": "Comprobante privado y notificación por correo",
+        "estado": "Verificado",
+        "implementacion": ["app/Mail/BankTransferReceiptMail.php", "app/Http/Controllers/CheckoutController.php", "resources/views/mail/bank-transfer-receipt.blade.php"],
+        "pruebas": ["tests/Feature/CartAndOrderFlowTest.php"]
+    },
+    {
+        "id": "RF-010",
+        "nombre": "Gestión, mensajes y seguimiento de pedidos",
+        "estado": "Verificado",
+        "implementacion": ["app/Http/Controllers/OrderAdminController.php", "app/Http/Controllers/OrderMessageController.php", "app/Http/Controllers/CustomerOrderController.php", "app/Models/OrderMessage.php", "resources/views/orders/show.blade.php"],
+        "pruebas": ["tests/Feature/CartAndOrderFlowTest.php"]
+    },
+    {
+        "id": "RF-011",
+        "nombre": "Marcas, promociones y ofertas",
+        "estado": "Verificado",
+        "implementacion": ["app/Models/Product.php", "resources/views/components/brand-carousel.blade.php", "resources/views/components/monthly-offers.blade.php"],
+        "pruebas": ["tests/Feature/ProductCatalogManagementTest.php"]
+    },
+    {
+        "id": "RF-012",
+        "nombre": "Publicación de garantías",
+        "estado": "Verificado",
+        "implementacion": ["app/Http/Controllers/WarrantyController.php", "resources/views/warranty/show.blade.php", "resources/views/warranty/edit.blade.php"],
+        "pruebas": ["tests/Feature/WarrantyDocumentTest.php"]
+    },
+    {
+        "id": "RF-013",
+        "nombre": "Panel e historial del cliente",
+        "estado": "Verificado",
+        "implementacion": ["app/Http/Controllers/DashboardController.php", "app/Http/Controllers/CustomerOrderController.php", "resources/views/dashboard.blade.php", "resources/views/orders/customer-index.blade.php"],
+        "pruebas": ["tests/Feature/DashboardTest.php", "tests/Feature/CartAndOrderFlowTest.php"]
+    },
+    {
+        "id": "RNF-001",
+        "nombre": "Seguridad y autorización",
+        "estado": "Verificado",
+        "implementacion": ["routes/web.php", "app/Http/Middleware/EnsureUserIsActive.php", "app/Concerns/PasswordValidationRules.php"],
+        "pruebas": ["tests/Feature/Auth/AuthenticationTest.php", "tests/Feature/EmployeeAccessControlTest.php", "tests/Feature/Settings/SecurityTest.php"]
+    },
+    {
+        "id": "RNF-002",
+        "nombre": "Calidad e integración continua",
+        "estado": "Verificado",
+        "implementacion": [".github/workflows/tests.yml", ".github/workflows/lint.yml", "phpunit.xml", "composer.json"],
+        "pruebas": ["tests/Feature/ExampleTest.php"]
+    },
+    {
+        "id": "RNF-003",
+        "nombre": "Mantenibilidad y documentación",
+        "estado": "Verificado",
+        "implementacion": ["README.md", "CONTRIBUTING.md", "docs/ARQUITECTURA.md", "docs/INSTALACION_EQUIPO.md"],
+        "pruebas": ["tests/Feature/ExampleTest.php"]
+    },
+    {
+        "id": "RNF-004",
+        "nombre": "Trazabilidad y auditoría de cambios",
+        "estado": "Verificado",
+        "implementacion": ["docs/MATRIZ_TRAZABILIDAD.md", "docs/AUDITORIA_GITHUB.md", "docs/EVIDENCIAS_GITHUB.md", ".github/pull_request_template.md"],
+        "pruebas": ["tests/Feature/TraceabilityDocumentationTest.php"]
+    }
+]

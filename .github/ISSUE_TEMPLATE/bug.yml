@@ -1,0 +1,41 @@
+name: Reporte de error
+description: Documentar un comportamiento incorrecto y su reproducción
+title: "[BUG]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: current
+    attributes:
+      label: Resultado actual
+      description: Explica qué ocurrió y muestra el mensaje exacto sin incluir datos sensibles.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+      placeholder: "1. Iniciar sesión como...\n2. Abrir...\n3. Presionar..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Resultado esperado
+    validations:
+      required: true
+  - type: input
+    id: requirement
+    attributes:
+      label: Requisito afectado
+      placeholder: RF-008
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severidad
+      options:
+        - Bloqueante
+        - Alta
+        - Media
+        - Baja
+    validations:
+      required: true

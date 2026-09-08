@@ -22,6 +22,10 @@ class DashboardTest extends TestCase
         $this->actingAs($user);
 
         $response = $this->get(route('dashboard'));
-        $response->assertOk();
+        $response->assertOk()
+            ->assertSee('Armar mi PC')
+            ->assertSee('Mis pedidos')
+            ->assertDontSee('Dirección IP')
+            ->assertDontSee('Actividad reciente');
     }
 }

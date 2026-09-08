@@ -11,24 +11,46 @@
             </flux:sidebar.header>
 
             <flux:sidebar.nav>
-                <flux:sidebar.group :heading="__('Platform')" class="grid">
+                <flux:sidebar.group heading="Gestión" class="grid">
                     <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
-                        {{ __('Dashboard') }}
+                        Resumen
                     </flux:sidebar.item>
+                    @if (auth()->user()->isAdmin())
+                        <flux:sidebar.item icon="users" :href="route('employees.index')" :current="request()->routeIs('employees.*')" wire:navigate>
+                            Empleados
+                        </flux:sidebar.item>
+                    @endif
                 </flux:sidebar.group>
+                @if (auth()->user()->isAdmin() || auth()->user()->isEmployee())
+                    <flux:sidebar.group heading="Inventario" class="grid">
+                        <flux:sidebar.item icon="cube" :href="route('products.index')" :current="request()->routeIs('products.*')" wire:navigate>
+                            Productos
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="tag" :href="route('categories.index')" :current="request()->routeIs('categories.*')" wire:navigate>
+                            Categorías
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="shopping-bag" :href="route('catalogo')">
+                            Ver catálogo
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="clipboard-document-list" :href="route('orders.index')" :current="request()->routeIs('orders.*')" wire:navigate>
+                            Pedidos
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="document-text" :href="route('warranty.admin.edit')" :current="request()->routeIs('warranty.admin.*')" wire:navigate>
+                            Garantías
+                        </flux:sidebar.item>
+                    </flux:sidebar.group>
+                @endif
+                @if (auth()->user()->isCustomer())
+                    <flux:sidebar.group heading="Compras" class="grid">
+                        <flux:sidebar.item icon="shopping-bag" :href="route('catalogo')">Catálogo</flux:sidebar.item>
+                        <flux:sidebar.item icon="shopping-cart" :href="route('cart.index')">Carrito</flux:sidebar.item>
+                        @php($unreadOrderMessages = App\Models\OrderMessage::query()->whereHas('order', fn ($query) => $query->where('user_id', auth()->id()))->whereNull('customer_read_at')->count())
+                        <flux:sidebar.item icon="clipboard-document-list" :href="route('customer.orders.index')" :current="request()->routeIs('customer.orders.*')" wire:navigate>Mis pedidos y avisos @if($unreadOrderMessages)<span class="ml-auto rounded-full bg-red-600 px-2 py-0.5 text-xs text-white">{{ $unreadOrderMessages }}</span>@endif</flux:sidebar.item>
+                    </flux:sidebar.group>
+                @endif
             </flux:sidebar.nav>
 
             <flux:spacer />
-
-            <flux:sidebar.nav>
-                <flux:sidebar.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit" target="_blank">
-                    {{ __('Repository') }}
-                </flux:sidebar.item>
-
-                <flux:sidebar.item icon="book-open-text" href="https://laravel.com/docs/starter-kits#livewire" target="_blank">
-                    {{ __('Documentation') }}
-                </flux:sidebar.item>
-            </flux:sidebar.nav>
 
             <x-desktop-user-menu class="hidden lg:block" :name="auth()->user()->name" />
         </flux:sidebar>
@@ -66,7 +88,7 @@
 
                     <flux:menu.radio.group>
                         <flux:menu.item :href="route('profile.edit')" icon="cog" wire:navigate>
-                            {{ __('Settings') }}
+                            Configuración
                         </flux:menu.item>
                     </flux:menu.radio.group>
 
@@ -81,7 +103,7 @@
                             class="w-full cursor-pointer"
                             data-test="logout-button"
                         >
-                            {{ __('Log out') }}
+                            Cerrar sesión
                         </flux:menu.item>
                     </form>
                 </flux:menu>

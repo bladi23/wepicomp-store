@@ -23,16 +23,24 @@
     --color-zinc-900: #171717;
     --color-zinc-950: #0a0a0a;
 
-    --color-accent: var(--color-neutral-800);
-    --color-accent-content: var(--color-neutral-800);
+    --color-brand-50: #f1f4ff;
+    --color-brand-100: #e3e8ff;
+    --color-brand-500: #1677ff;
+    --color-brand-600: #075fd8;
+    --color-brand-700: #1b1464;
+    --color-brand-800: #181052;
+    --color-brand-900: #100b3d;
+
+    --color-accent: var(--color-brand-700);
+    --color-accent-content: var(--color-brand-700);
     --color-accent-foreground: var(--color-white);
 }
 
 @layer theme {
     .dark {
-        --color-accent: var(--color-white);
-        --color-accent-content: var(--color-white);
-        --color-accent-foreground: var(--color-neutral-800);
+        --color-accent: var(--color-brand-500);
+        --color-accent-content: var(--color-brand-500);
+        --color-accent-foreground: var(--color-white);
     }
 }
 
