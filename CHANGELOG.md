@@ -2,6 +2,19 @@
 
 Este archivo resume los cambios relevantes siguiendo versionado semántico.
 
+## [1.0.1-academico] - 2026-09-08
+
+### Corregido
+
+- El directorio de personal muestra únicamente cuentas administradoras y empleadas.
+- Las cuentas cliente ya no se etiquetan visualmente como empleados.
+- Las acciones administrativas de personal rechazan cuentas con rol cliente.
+
+### Añadido
+
+- Diagramas resumido y detallado de las relaciones de la base de datos para anexos.
+- Pruebas de regresión para la separación entre clientes y personal interno.
+
 ## [1.0.0-academico] - 2026-09-07
 
 ### Añadido

@@ -43,6 +43,23 @@ class EmployeeAccessControlTest extends TestCase
             ->assertForbidden();
     }
 
+    public function test_employee_directory_only_shows_staff_accounts(): void
+    {
+        $admin = User::factory()->admin()->create(['name' => 'Administrador Visible']);
+        User::factory()->employee()->create(['name' => 'Empleado Visible']);
+        User::factory()->create([
+            'name' => 'Cliente No Visible',
+            'role' => User::ROLE_CUSTOMER,
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('employees.index'))
+            ->assertOk()
+            ->assertSee('Administrador Visible')
+            ->assertSee('Empleado Visible')
+            ->assertDontSee('Cliente No Visible');
+    }
+
     public function test_inactive_employee_cannot_log_in(): void
     {
         $employee = User::factory()->employee()->inactive()->create();
@@ -93,5 +110,25 @@ class EmployeeAccessControlTest extends TestCase
             ->assertSessionHasErrors('employee');
 
         $this->assertTrue($admin->fresh()->is_active);
+    }
+
+    public function test_staff_actions_cannot_be_applied_to_a_customer(): void
+    {
+        Notification::fake();
+        $admin = User::factory()->admin()->create();
+        $customer = User::factory()->create([
+            'role' => User::ROLE_CUSTOMER,
+            'is_active' => true,
+        ]);
+
+        $this->actingAs($admin)
+            ->patch(route('employees.status', $customer), ['is_active' => false])
+            ->assertNotFound();
+
+        $this->post(route('employees.password-reset', $customer))
+            ->assertNotFound();
+
+        $this->assertTrue($customer->fresh()->is_active);
+        Notification::assertNothingSent();
     }
 }
