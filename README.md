@@ -1,5 +1,8 @@
 # WEPI COMP Store
 
+[![Pruebas](https://github.com/bladi23/wepicomp-store/actions/workflows/tests.yml/badge.svg?branch=develop)](https://github.com/bladi23/wepicomp-store/actions/workflows/tests.yml)
+[![Estilo PHP](https://github.com/bladi23/wepicomp-store/actions/workflows/lint.yml/badge.svg?branch=develop)](https://github.com/bladi23/wepicomp-store/actions/workflows/lint.yml)
+
 Aplicación web de comercio electrónico para consultar componentes tecnológicos, armar computadoras compatibles y registrar pedidos locales. El proyecto utiliza la identidad y la información comercial de WEPI COMP, empresa ubicada en Santo Domingo de los Tsáchilas, Ecuador.
 
 > **Alcance actual:** versión académica local. Registra pedidos y simula el proceso comercial, pero no cobra tarjetas, no emite comprobantes tributarios y todavía no se integra con PERCEO.
@@ -168,6 +171,8 @@ npm run build
 ## Flujo de Git
 
 El desarrollo se integra en `develop`. Para nuevas tareas se recomienda crear una rama `feature/...`, abrir un pull request hacia `develop` y, después de validar una versión estable, fusionarla en `main`.
+
+Las reglas de colaboración, revisión y convención de commits están en [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Evolución futura
 
