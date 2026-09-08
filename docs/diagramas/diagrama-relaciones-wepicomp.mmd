@@ -1,0 +1,59 @@
+erDiagram
+    users {
+        integer id PK
+        string email UK
+        string role
+    }
+
+    categories {
+        integer id PK
+        string name UK
+    }
+
+    products {
+        integer id PK
+        integer category_id FK
+        string sku UK
+        string nombre
+    }
+
+    orders {
+        integer id PK
+        integer user_id FK
+        string order_number UK
+        string status
+    }
+
+    order_items {
+        integer id PK
+        integer order_id FK
+        integer product_id FK
+        integer quantity
+    }
+
+    order_messages {
+        integer id PK
+        integer order_id FK
+        integer sender_id FK
+    }
+
+    access_logs {
+        integer id PK
+        integer user_id FK
+        string event
+    }
+
+    passkeys {
+        integer id PK
+        integer user_id FK
+        string credential_id UK
+    }
+
+    users ||--o{ orders : "realiza"
+    users ||--o{ passkeys : "registra"
+    users o|--o{ access_logs : "genera"
+    users o|--o{ order_messages : "envía"
+    categories o|--o{ products : "clasifica"
+    orders ||--o{ order_items : "contiene"
+    products o|--o{ order_items : "aparece en"
+    orders ||--o{ order_messages : "recibe"

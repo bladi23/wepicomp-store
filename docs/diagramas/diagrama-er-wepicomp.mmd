@@ -1,0 +1,110 @@
+erDiagram
+    users {
+        integer id PK "Identificador del usuario"
+        string employee_code UK "Código opcional de empleado"
+        string name "Nombre completo"
+        string email UK "Correo de acceso"
+        datetime email_verified_at "Verificacion del correo"
+        string password "Contraseña cifrada"
+        string role "admin, employee o customer"
+        boolean is_active "Estado de la cuenta"
+        datetime last_login_at "Último acceso"
+    }
+
+    categories {
+        integer id PK "Identificador de categoría"
+        string name UK "Nombre"
+        string slug UK "Identificador para URL"
+        text description "Descripción"
+        boolean active "Disponible en catalogo"
+    }
+
+    products {
+        integer id PK "Identificador del producto"
+        integer category_id FK "Categoría del producto"
+        string sku UK "Código interno"
+        string brand "Marca"
+        string nombre "Nombre comercial"
+        text descripcion "Descripción"
+        decimal precio "Precio efectivo o transferencia"
+        integer stock "Existencias"
+        boolean activo "Visible en catalogo"
+        string socket "Compatibilidad del procesador"
+        string tipo_ram "DDR4 o DDR5"
+        integer potencia_w "Potencia en vatios"
+        decimal discount_percent "Descuento promocional"
+        text especificaciones_adicionales "Datos técnicos opcionales"
+    }
+
+    orders {
+        integer id PK "Identificador del pedido"
+        integer user_id FK "Cliente propietario"
+        string order_number UK "Número público del pedido"
+        string status "Estado general"
+        decimal subtotal "Subtotal de productos"
+        decimal shipping_cost "Costo de envío"
+        decimal payment_surcharge "Impuestos e intereses"
+        decimal total "Total del pedido"
+        string customer_name "Cliente"
+        string customer_email "Correo de contacto"
+        string customer_phone "Teléfono"
+        text delivery_address "Dirección consolidada"
+        string delivery_method "Método de entrega"
+        string carrier "Transportista"
+        string payment_method "Método de pago"
+        string payment_status "Estado del pago"
+        string receipt_path "Comprobante privado"
+        string tracking_number "Guía de transporte"
+        string shipping_status "Estado del envío"
+        datetime created_at "Fecha de creación"
+    }
+
+    order_items {
+        integer id PK "Identificador del detalle"
+        integer order_id FK "Pedido"
+        integer product_id FK "Producto, puede quedar nulo"
+        string sku "Copia historica del SKU"
+        string product_name "Copia historica del nombre"
+        decimal unit_price "Precio aplicado"
+        decimal cash_unit_price "Precio base en efectivo"
+        integer quantity "Cantidad"
+        decimal line_total "Subtotal de la línea"
+    }
+
+    order_messages {
+        integer id PK "Identificador del mensaje"
+        integer order_id FK "Pedido relacionado"
+        integer sender_id FK "Remitente, puede quedar nulo"
+        text body "Mensaje para el cliente"
+        datetime customer_read_at "Fecha de lectura"
+        datetime email_sent_at "Fecha de envio por correo"
+        datetime created_at "Fecha de creación"
+    }
+
+    access_logs {
+        integer id PK "Identificador del evento"
+        integer user_id FK "Usuario, puede quedar nulo"
+        string email "Correo registrado en el evento"
+        string event "Inicio o cierre de sesión"
+        string ip_address "Dirección IP"
+        text user_agent "Navegador y dispositivo"
+        datetime occurred_at "Fecha del evento"
+    }
+
+    passkeys {
+        integer id PK "Identificador de llave de acceso"
+        integer user_id FK "Usuario propietario"
+        string name "Nombre del dispositivo"
+        string credential_id UK "Credencial WebAuthn"
+        text credential "Datos seguros de la credencial"
+        datetime last_used_at "Último uso"
+    }
+
+    users ||--o{ orders : "realiza"
+    users ||--o{ passkeys : "registra"
+    users o|--o{ access_logs : "genera"
+    users o|--o{ order_messages : "envia"
+    categories o|--o{ products : "clasifica"
+    orders ||--o{ order_items : "contiene"
+    products o|--o{ order_items : "aparece en"
+    orders ||--o{ order_messages : "recibe"
