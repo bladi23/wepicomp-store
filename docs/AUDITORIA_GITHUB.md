@@ -15,9 +15,22 @@ Fecha de revisión: 7 de septiembre de 2026.
 
 ## Controles automáticos
 
-El workflow **tests** comprueba PHP 8.4 y 8.5, instala dependencias desde archivos de bloqueo, valida `composer.json`, compila los recursos y ejecuta la suite completa. El workflow **linter** verifica el formato sin alterar ni confirmar archivos automáticamente. Ambos usan permisos de solo lectura y cancelan ejecuciones antiguas de la misma rama.
+El workflow **tests** comprueba PHP 8.4 y 8.5, instala dependencias desde archivos de bloqueo, valida `composer.json`, audita dependencias PHP y Node, compila los recursos y ejecuta la suite completa. El workflow **linter** verifica el formato sin alterar ni confirmar archivos automáticamente. Ambos usan permisos de solo lectura y cancelan ejecuciones antiguas de la misma rama.
 
 Las pruebas definen direcciones de correo ficticias dentro de `phpunit.xml`; así no dependen del archivo `.env` personal ni de credenciales SMTP para funcionar en GitHub.
+
+La ejecución del 7 de septiembre de 2026 quedó aprobada en PHP 8.4, PHP 8.5 y estilo PHP. La revisión se integró mediante el [pull request #2](https://github.com/bladi23/wepicomp-store/pull/2), conservando la relación entre discusión, commit, comprobaciones y fusión.
+
+La auditoría de dependencias también se ejecutó antes del cierre: Composer y npm reportaron cero vulnerabilidades conocidas. Este resultado corresponde a la fecha indicada y debe repetirse antes de futuras publicaciones.
+
+## Evidencia de trazabilidad
+
+- Requisito de cierre: [issue #3](https://github.com/bladi23/wepicomp-store/issues/3).
+- Matriz humana: [`MATRIZ_TRAZABILIDAD.md`](MATRIZ_TRAZABILIDAD.md).
+- Fuente comprobable: [`trazabilidad.json`](trazabilidad.json).
+- Validación automática: `TraceabilityDocumentationTest`.
+- Registro de versión: [`CHANGELOG.md`](../CHANGELOG.md).
+- Procedimiento de capturas: [`EVIDENCIAS_GITHUB.md`](EVIDENCIAS_GITHUB.md).
 
 ## Configuración recomendada en GitHub
 

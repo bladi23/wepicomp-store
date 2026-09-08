@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentación del proyecto
+    url: https://github.com/bladi23/wepicomp-store/blob/develop/README.md
+    about: Consulta instalación, alcance y enlaces técnicos antes de abrir un issue.
