@@ -15,7 +15,10 @@ class EmployeeController extends Controller
     public function index(): View
     {
         return view('employees.index', [
-            'employees' => User::query()->latest()->paginate(12, ['*'], 'employees'),
+            'employees' => User::query()
+                ->whereIn('role', [User::ROLE_ADMIN, User::ROLE_EMPLOYEE])
+                ->latest()
+                ->paginate(12, ['*'], 'employees'),
             'accessLogs' => AccessLog::query()->with('user')->latest('occurred_at')->paginate(20, ['*'], 'accesses'),
         ]);
     }
@@ -43,6 +46,8 @@ class EmployeeController extends Controller
 
     public function updateStatus(Request $request, User $employee): RedirectResponse
     {
+        $this->ensureStaffAccount($employee);
+
         $validated = $request->validate([
             'is_active' => ['required', 'boolean'],
         ]);
@@ -58,8 +63,15 @@ class EmployeeController extends Controller
 
     public function sendPasswordReset(User $employee): RedirectResponse
     {
+        $this->ensureStaffAccount($employee);
+
         Password::sendResetLink(['email' => $employee->email]);
 
         return back()->with('status', 'Se envió el enlace para restablecer la contraseña.');
+    }
+
+    private function ensureStaffAccount(User $user): void
+    {
+        abort_unless($user->isAdmin() || $user->isEmployee(), 404);
     }
 }
